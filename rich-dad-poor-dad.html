@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rich Dad Poor Dad – Financial Lessons & Wealth Mindset</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --bg-darker: #090c13;
+            --bg-card: #12172a;
+            --bg-card-hover: #1b1f2a;
+            --wealth-gold: #ffd700;
+            --wealth-cyan: #00f7ff;
+            --wealth-green: #00ff9d;
+            --wealth-purple: #9d4edd;
+            --wealth-orange: #ff6f61;
+            --text-light: #f8f9fa;
+            --text-muted: #c9d1d9;
+            --border-color: #30363d;
+            --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.4);
+            --shadow-gold: 0 0 20px rgba(255, 215, 0, 0.25);
+            --shadow-cyan: 0 0 20px rgba(0, 247, 255, 0.25);
+            --shadow-green: 0 0 20px rgba(0, 255, 157, 0.25);
+            --border-radius: 16px;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .section-padding {
+            padding: 5rem 0;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: rgba(13, 17, 23, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 0;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            transition: var(--transition-smooth);
+        }
+
+        .navbar-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand i {
+            color: var(--wealth-gold);
+            margin-right: 10px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            font-weight: 500;
+            margin: 0 0.8rem;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--wealth-gold);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--wealth-gold), var(--wealth-cyan));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-darker) 100%);
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.08) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -20%;
+            width: 60%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 247, 255, 0.05) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--wealth-gold), var(--wealth-cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.1;
+            text-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            line-height: 1.8;
+            padding-left: 1.5rem;
+            border-left: 3px solid var(--wealth-gold);
+        }
+
+        .hero-quote {
+            background: rgba(255, 215, 0, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 3rem;
+            position: relative;
+            overflow: hidden;
+            max-width: 600px;
+        }
+
+        .hero-quote::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--wealth-gold), var(--wealth-cyan));
+        }
+
+        .quote-text {
+            font-style: italic;
+            color: var(--wealth-gold);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .quote-author {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            text-align: right;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--wealth-gold);
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            z-index: 2;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-20px) translateX(-50%); }
+            60% { transform: translateY(-10px) translateX(-50%); }
+        }
+
+        /* Lessons Section */
+        .lessons-section {
+            background-color: var(--bg-darker);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--wealth-gold), var(--wealth-cyan));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 2rem auto 0;
+        }
+
+        /* Cards */
+        .lesson-card {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 2.5rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+            border: 1px solid var(--border-color);
+            opacity: 0;
+            transform: translateY(30px);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 30%, rgba(255, 215, 0, 0.03) 100%);
+            z-index: 0;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .lesson-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-10px);
+            background: var(--bg-card-hover);
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .lesson-card:hover::before {
+            opacity: 1;
+        }
+
+        .lesson-card.glow-gold:hover {
+            box-shadow: var(--shadow-soft), var(--shadow-gold);
+        }
+
+        .lesson-card.glow-cyan:hover {
+            box-shadow: var(--shadow-soft), var(--shadow-cyan);
+        }
+
+        .lesson-card.glow-green:hover {
+            box-shadow: var(--shadow-soft), var(--shadow-green);
+        }
+
+        .lesson-number {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--wealth-gold), var(--wealth-cyan));
+            color: var(--bg-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .lesson-title {
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            color: var(--text-light);
+            line-height: 1.3;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .lesson-punchline {
+            font-style: italic;
+            color: var(--wealth-gold);
+            font-weight: 500;
+            padding-left: 1.2rem;
+            border-left: 2px solid var(--wealth-gold);
+            line-height: 1.5;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Detailed Content Section */
+        .detailed-content-section {
+            background-color: var(--bg-dark);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .content-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .content-block {
+            margin-bottom: 4rem;
+            padding: 2.5rem;
+            background: rgba(18, 23, 42, 0.5);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .content-block.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .content-block:hover {
+            border-color: rgba(255, 215, 0, 0.2);
+            background: rgba(18, 23, 42, 0.7);
+        }
+
+        .content-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--wealth-gold);
+            display: flex;
+            align-items: center;
+        }
+
+        .content-title i {
+            margin-right: 10px;
+            color: var(--wealth-gold);
+        }
+
+        .content-text {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .content-text:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-box {
+            background: rgba(255, 215, 0, 0.05);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--wealth-cyan);
+        }
+
+        .highlight-text {
+            color: var(--text-light);
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background: linear-gradient(135deg, #131825 0%, var(--bg-dark) 100%);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .quote-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quote-text {
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.5;
+            position: relative;
+            padding: 0 3rem;
+        }
+
+        .quote-text::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 0;
+            font-size: 5rem;
+            color: var(--wealth-gold);
+            opacity: 0.3;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .quote-text::after {
+            content: '"';
+            position: absolute;
+            bottom: -40px;
+            right: 0;
+            font-size: 5rem;
+            color: var(--wealth-cyan);
+            opacity: 0.3;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .quote-author {
+            color: var(--wealth-gold);
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #090c13 0%, var(--bg-dark) 100%);
+            color: var(--text-light);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-brand i {
+            color: var(--wealth-gold);
+            margin-right: 10px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .footer-description {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-links a:hover {
+            color: var(--wealth-gold);
+        }
+
+        .footer-note {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 3.2rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-quote {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .lesson-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .quote-text {
+                font-size: 1.5rem;
+                padding: 0 1rem;
+            }
+            
+            .quote-text::before,
+            .quote-text::after {
+                font-size: 3rem;
+            }
+            
+            .content-block {
+                padding: 1.8rem;
+            }
+            
+            .content-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .lesson-title {
+                font-size: 1.4rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--wealth-gold), var(--wealth-cyan));
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--wealth-cyan), var(--wealth-green));
+        }
+
+        /* Selection */
+        ::selection {
+            background-color: rgba(255, 215, 0, 0.3);
+            color: var(--text-light);
+        }
+
+        /* Focus */
+        :focus {
+            outline: 2px solid var(--wealth-gold);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-coins"></i>
+                Rich Dad Poor Dad
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#hero">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#lessons">Lessons</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#detailed-content">Deep Dive</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#quote">Wisdom</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Rich Dad Poor Dad</h1>
+                        <h2 class="hero-subtitle">Financial Lessons & Wealth Mindset</h2>
+                        <p class="hero-tagline">
+                            Robert Kiyosaki's revolutionary approach to money, assets, and financial freedom. 
+                            Learn the mindset differences that separate the rich from the poor and middle class.
+                        </p>
+                        <div class="hero-quote">
+                            <p class="quote-text">
+                                "The rich don't work for money. They make money work for them."
+                            </p>
+                            <p class="quote-author">- Robert Kiyosaki</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator" onclick="scrollToLessons()">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Lessons Cards Section -->
+    <section id="lessons" class="lessons-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Core Financial Principles</h2>
+                <p class="section-subtitle">
+                    Master these wealth-building principles from Robert Kiyosaki's Rich Dad Poor Dad
+                </p>
+            </div>
+            <div class="row" id="cardsContainer">
+                <!-- Cards will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Content Section -->
+    <section id="detailed-content" class="detailed-content-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Deep Dive Explanations</h2>
+                <p class="section-subtitle">
+                    Detailed understanding of each principle explained in simple Hinglish
+                </p>
+            </div>
+            
+            <div class="content-container" id="contentContainer">
+                <!-- Content blocks will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section id="quote" class="quote-section section-padding">
+        <div class="container">
+            <div class="quote-content">
+                <p class="quote-text">
+                    The poor and middle class work for money. The rich have money work for them. 
+                    Financial literacy is the key to breaking the cycle of working for money.
+                </p>
+                <div class="quote-author">- Rich Dad Philosophy -</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="footer-brand">
+                        <i class="fas fa-coins"></i>
+                        Rich Dad Poor Dad
+                    </div>
+                    <p class="footer-description">
+                        Master the art of wealth building through financial education, 
+                        smart investing, and understanding the difference between assets and liabilities.
+                    </p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="footer-links">
+                        <a href="#hero">Home</a>
+                        <a href="#lessons">Lessons</a>
+                        <a href="#detailed-content">Deep Dive</a>
+                        <a href="#quote">Wisdom</a>
+                    </div>
+                    <p class="footer-note">
+                        This educational project presents financial wisdom from Robert Kiyosaki's 
+                        Rich Dad Poor Dad in simple Hinglish for better understanding. Site made by ShayanKhan (ShaniCodes-Star)- Founder Exyton Solutions
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rich Dad Poor Dad – Financial Lessons & Wealth Mindset. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Data array containing all Rich Dad Poor Dad lessons
+        const lessonsData = [
+            {
+                number: 1,
+                title: "Assets vs Liabilities",
+                glow: "glow-gold",
+                punchline: "Ameer log assets kharidte hain, gareeb liabilities",
+                content: [
+                    "Ye sabse important principle hai. Asset woh cheez hai jo aapke pocket mein paisa dalta hai, aur liability woh hai jo aapke pocket se paisa nikalta hai. Ameer log sirf assets accumulate karte hain - jaise rental properties, stocks, businesses jo passive income generate karte hain. Gareeb aur middle class liabilities kharidte hain jo unke paise kha jati hain.",
+                    "Major confusion yeh hai ki log apna ghar (jo woh rehne ke liye kharidte hain) asset samajhte hain. Lekin asal mein, agar aap usme reh rahe ho aur uska loan de rahe ho, toh woh liability hai kyunki har mahina aapka paisa nikal raha hai. Rich Dad ke hisaab se, ghar tab asset ban jata hai jab aap use rent par dete ho aur uska rent aapke mortgage se zyada ho.",
+                    "Real estate mein bhi yehi apply hota hai. Agar aap property kharidte ho aur uska rent aapke expenses (loan, maintenance, taxes) se zyada hai, toh woh asset hai. Agar rent kam hai aur aap khud paisa laga rahe ho, toh woh liability hai. Yehi fundamental difference hai rich aur poor ke beech."
+                ],
+                highlight: "Asset = Paisa aapke pocket mein aata hai. Liability = Paisa aapke pocket se jata hai."
+            },
+            {
+                number: 2,
+                title: "Rich Don't Work for Money",
+                glow: "glow-cyan",
+                punchline: "Ameer log paise ke liye nahi, paise se kaam karwane ke liye kaam karte hain",
+                content: [
+                    "Poor aur middle class ka mindset hota hai: 'Mehnat karo, paisa kamao, kharch karo.' Unke liye equation hai: Time = Money. Isliye woh 9-5 jobs karte hain, overtime karte hain, promotions ke liye struggle karte hain. Unki financial growth directly proportional hai unke working hours se.",
+                    "Rich log is equation ko change karte hain. Unka focus hota hai: Money = Money. Matlab, aapke paise ko aapke liye kaam karna chahiye. Ye investments, businesses, aur assets ke through hota hai. Rich log systems create karte hain jo unke liye 24/7 paisa banaye - chahe woh rental income ho, dividend income ho, ya business profits ho.",
+                    "Example ke taur par: Ek software engineer ₹1 lakh/month kama raha hai, lekin woh 40 hours/week kaam karta hai. Ek business owner ne ek system banaya hai jisme 10 employees kaam karte hain, aur woh ₹5 lakh/month kama raha hai bina khud kaam kiye. Rich mindset woh hai jisme aap apne time ki jagah apne money aur systems ki efficiency badhaye."
+                ],
+                highlight: "Poor: Time = Money. Rich: Money = Money."
+            },
+            {
+                number: 3,
+                title: "Financial Literacy",
+                glow: "glow-green",
+                punchline: "Paisa kamana nahi, paisa manage karna seekho",
+                content: [
+                    "Zyaadatar schools aur colleges financial education nahi dete. Humein sikhaya jata hai ki 'padho likho, achhi job pao, stable raho.' Lekin koi nahi sikhata ki paisa kya hai, kaise kaam karta hai, kaise grow karta hai, aur kaise use wisely manage kiya jaaye. Isi wajah se highly educated log bhi financially illiterate hote hain.",
+                    "Financial literacy ka matlab hai: Accounting samajhna (assets, liabilities, income, expenses), investing samajhna (risk vs return, diversification), markets samajhna (supply-demand, economic cycles), aur laws samajhna (tax advantages, legal structures). Ye sab seekhne se aap financial problems ko solve kar sakte hain, na ki sirf zyada paisa kama kar.",
+                    "Real life example: Do doctors hain, dono ₹2 lakh/month kama rahe hain. Ek doctor ko financial literacy hai - woh tax planning karta hai, investments karta hai, assets build karta hai. Dusra doctor sab kuch kharch kar deta hai, expensive lifestyle maintain karta hai. 10 saal baad pehle doctor financially free ho jayega, dusra doctor abhi bhi har mahina paycheck ke liye dependent rahega."
+                ],
+                highlight: "Financial IQ = Problems solve karne ki ability. More money alone doesn't solve money problems."
+            },
+            {
+                number: 4,
+                title: "Work to Learn, Not to Earn",
+                glow: "glow-gold",
+                punchline: "Shuru mein kam salary wali job lelo lekin zyada seekhne wali",
+                content: [
+                    "Rich Dad ka advice tha ki shuru shuru mein salary par focus mat karo, skills par focus karo. Aisi jobs karo jahan aap valuable skills seekh sako - sales, marketing, communication, leadership, accounting, management. Ye skills aapko lifetime income capacity deti hain, temporary salary nahi.",
+                    "Kai log high-paying jobs le lete hain jahan woh sirf ek specific task karte hain. 5-10 saal baad woh trap ho jate hain - unke paas koi aur skill nahi hoti, aur woh usi job mein stuck reh jate hain. Agar company close ho jaye ya unki job chali jaye, toh unke paas koi option nahi hota.",
+                    "Example: 2 job offers hain - ek ₹50k stable job jahan aap sirf coding karte ho, dusri ₹30k sales job jahan aap customer interaction, negotiation, aur marketing skills seekhte ho. Long term mein, sales skills zyada valuable hain business start karne ke liye. Rich Dad kahte the ki business owner banne ke liye aapko multiple skills chahiye hoti hain, na ki sirf ek specialized skill."
+                ],
+                highlight: "Skills lifetime income deti hain, salary temporary deti hai."
+            },
+            {
+                number: 5,
+                title: "The Cash Flow Quadrant",
+                glow: "glow-cyan",
+                punchline: "4 tarah ke log hote hain: Employee, Self-employed, Business owner, Investor",
+                content: [
+                    "Robert Kiyosaki ne 4 categories define ki hain: E (Employee) - job karte hain, salary lete hain, security chahiye hoti hai. S (Self-employed) - apna kaam karte hain (doctors, lawyers, consultants), control chahiye hota hai. B (Business owner) - system chalta hai, owner free hota hai. I (Investor) - paisa kaam kar raha hota hai.",
+                    "Left side (E aur S) mein log apne time aur skills ke liye paisa milta hai. Agar woh kaam karna band kar de, toh income band ho jati hai. Right side (B aur I) mein systems aur money kaam karte hain. Owner/Investor free hota hai, aur income passive hoti hai.",
+                    "Goal hai left side se right side move karna. Ye transition karna mushkil hai kyunki isme mindset change, skills learning, aur risk taking chahiye hota hai. But once aap right side paunch jate ho, aapko financial freedom milti hai. Most people E quadrant mein reh jate hain kyunki woh comfort zone mein rehna pasand karte hain."
+                ],
+                highlight: "Left side (E,S): You work for money. Right side (B,I): Money works for you."
+            },
+            {
+                number: 6,
+                title: "Mind Your Own Business",
+                glow: "glow-green",
+                punchline: "Job se paisa kamao, usse assets kharido",
+                content: [
+                    "Kai log confuse hote hain ki unki job hi unki business hai. Asal mein, job kisi aur ki business hai. Aapke employer ka business hai. Aapki personal business aapki asset column hai. Aapko job se jo income aati hai, usse aapko assets build karne chahiye - stocks, real estate, businesses - jo passive income generate kare.",
+                    "Galti yeh hoti hai ki log job se mili extra income se liabilities kharid lete hain - nayi car, bada ghar, expensive vacations. Phir woh liabilities unke paise kha jati hain, aur woh promotion ya zyada salary ke liye aur zyada mehnat karte hain. Yeh cycle chalta rehta hai - isi ko 'rat race' kehte hain.",
+                    "Rich Dad ka advice tha: Keep your day job, but start minding your own business. Matlab, job par focus karo, lekin uske saath saath apne assets par bhi focus karo. Har mahina kuch paisa apne assets mein lagao. Shuru mein chhote investments se shuru karo, phir gradually badhao. Aapki business woh assets hain, na ki aapki job."
+                ],
+                highlight: "Your job is someone else's business. Your business is your asset column."
+            },
+            {
+                number: 7,
+                title: "Tax Advantages for Rich",
+                glow: "glow-gold",
+                punchline: "Ameer log tax legally avoid karte hain, gareeb tax dete hain",
+                content: [
+                    "Tax system rich aur poor ke liye alag tarah se kaam karta hai. Employees ka paisa aata hai, phir tax cut hota hai, phir jo bachta hai usse woh spend karte hain. Corporations kaam karte hain - paisa kamate hain, expenses pay karte hain (jo tax deductible hote hain), phir jo bachta hai uspar tax pay karte hain.",
+                    "Rich log corporations create karte hain aur legal tax advantages use karte hain. Unke business expenses - car, phone, travel, meals - tax deductible hote hain. Real estate investments mein depreciation benefits milte hain. Business losses tax benefits dete hain.",
+                    "Example: Ek business owner ke paas ₹20 lakh ka profit hai. Woh apne business ke naam par car leta hai (business expense), business meetings ke liye travel karta hai (deductible), office rent deta hai (deductible). In sab expenses ke baad uska taxable income kam ho jata hai. Employee ke paas yeh options nahi hote - uski salary par direct tax lagta hai, aur personal expenses deductible nahi hote."
+                ],
+                highlight: "Corporations: Earn → Spend → Pay Tax. Employees: Earn → Pay Tax → Spend."
+            },
+            {
+                number: 8,
+                title: "Build Assets, Not Just Income",
+                glow: "glow-cyan",
+                punchline: "Income se ameer nahi, assets se ameer bante hain",
+                content: [
+                    "Zyaadatar log income par focus karte hain - promotion chahte hain, zyada salary chahte hain. Lekin high income ke saath high spending bhi hota hai. Log lifestyle upgrade karte hain - expensive car, big house, luxury items. Result yeh hota hai ki unke paas high income hai lekin koi assets nahi hain.",
+                    "Rich log medium income se bhi assets build kar lete hain. Unka focus net worth increase karne par hota hai, na ki sirf monthly income badhane par. Assets appreciation se wealth badhti hai. Agar aapke paas ₹50 lakh ki property hai jo har saal 10% appreciate ho rahi hai, toh aap effectively ₹5 lakh/year kama rahe hain without doing anything.",
+                    "Real life example: Do friends hain. Ek ₹2 lakh/month kama raha hai lekin uska lifestyle expensive hai, savings nahi hai, assets nahi hain. Dusra ₹80k/month kama raha hai lekin woh ₹40k/month assets mein invest karta hai. 10 saal baad, pehle wale ke paas high income hai lekin financial stress hai. Dusre ke paas multiple assets hain jo passive income generate kar rahe hain."
+                ],
+                highlight: "Net worth matters more than income. Assets create wealth, not high salaries."
+            },
+            {
+                number: 9,
+                title: "Fear and Greed Control",
+                glow: "glow-green",
+                punchline: "Logon ke financial decisions fear aur greed se control hote hain",
+                content: [
+                    "Stock market aur real estate mein log fear aur greed se influenced hote hain. Jab market down hota hai, log dar kar apne investments bech dete hain (fear). Jab market up hota hai aur sab kama rahe hain, log greed mein kharid lete hain (buying high). Isi cycle mein woh paisa lose karte hain.",
+                    "Rich log emotional control rakhte hain. Woh long-term sochte hain. Market down hone par woh opportunities dekhte hain - assets saste mein kharidne ka. Market up hone par woh careful hote hain - overvaluation check karte hain. Unka decision logic based hota hai, emotion based nahi.",
+                    "2008 financial crisis ka example lo. Jab sab dar kar stocks bech rahe the, smart investors stocks saste mein kharid rahe the. 3 saal baad market recover hua, aur unke investments 200-300% return diye. Average investor ne loss face kiya kyunki woh fear mein bech diya aur phir greed mein late entry liya."
+                ],
+                highlight: "Rich think long-term with logic. Poor think short-term with emotions (fear/greed)."
+            },
+            {
+                number: 10,
+                title: "Passive Income Streams",
+                glow: "glow-gold",
+                punchline: "Active income se zindagi chalti hai, passive income se freedom aati hai",
+                content: [
+                    "Active income woh hai jahan aapko kaam karna padta hai paisa kamane ke liye - job, business where you work daily, consulting. Passive income woh hai jo aapke liye kaam karta hai - rental income, dividend income, royalty income, business income where system runs without you.",
+                    "Financial freedom ka matlab hai ki aapke passive income aapke expenses se zyada ho. Tab aap job karne par majboor nahi hain. Aap apna time apne according use kar sakte hain. Iske liye multiple passive income streams build karni chahiye.",
+                    "Example: Ek person ke paas 3 rental properties hain jo ₹60k/month generate karte hain. Stocks se dividend income ₹20k/month aati hai. Ek book likhi hai jiski royalty ₹10k/month aati hai. Total passive income ₹90k/month. Uske expenses ₹70k/month hain. Iska matlab hai ki woh financially free hai - usko job ki need nahi hai. Uska paisa uske liye kaam kar raha hai."
+                ],
+                highlight: "Financial freedom = Passive income > Expenses. Build multiple streams."
+            }
+        ];
+
+        // Function to generate cards from data
+        function generateCards() {
+            const container = document.getElementById('cardsContainer');
+            
+            lessonsData.forEach((lesson, index) => {
+                const col = document.createElement('div');
+                col.className = 'col-lg-4 col-md-6';
+                
+                col.innerHTML = `
+                    <div class="lesson-card ${lesson.glow}" data-index="${index}">
+                        <div class="lesson-number">${lesson.number}</div>
+                        <h3 class="lesson-title">${lesson.title}</h3>
+                        <div class="lesson-punchline">"${lesson.punchline}"</div>
+                    </div>
+                `;
+                
+                container.appendChild(col);
+            });
+            
+            // Initialize scroll animations for cards
+            initCardAnimations();
+        }
+
+        // Function to generate detailed content blocks
+        function generateContentBlocks() {
+            const container = document.getElementById('contentContainer');
+            
+            lessonsData.forEach((lesson, index) => {
+                const contentBlock = document.createElement('div');
+                contentBlock.className = 'content-block';
+                contentBlock.id = `content-${index}`;
+                
+                // Create content paragraphs
+                const paragraphsHTML = lesson.content.map(para => 
+                    `<p class="content-text">${para}</p>`
+                ).join('');
+                
+                contentBlock.innerHTML = `
+                    <h3 class="content-title">
+                        <i class="fas fa-lightbulb"></i>
+                        ${lesson.title}
+                    </h3>
+                    ${paragraphsHTML}
+                    <div class="highlight-box">
+                        <p class="highlight-text">${lesson.highlight}</p>
+                    </div>
+                `;
+                
+                container.appendChild(contentBlock);
+            });
+            
+            // Initialize scroll animations for content blocks
+            initContentAnimations();
+        }
+
+        // Function to handle scroll animations for cards
+        function initCardAnimations() {
+            const cards = document.querySelectorAll('.lesson-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const index = entry.target.getAttribute('data-index');
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, index * 100);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+        }
+
+        // Function to handle scroll animations for content blocks
+        function initContentAnimations() {
+            const contentBlocks = document.querySelectorAll('.content-block');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, 200);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            contentBlocks.forEach(block => {
+                observer.observe(block);
+            });
+        }
+
+        // Function to scroll to lessons section
+        function scrollToLessons() {
+            document.querySelector('#lessons').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Function to handle smooth scrolling for navigation links
+        function initSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Navbar scroll effect
+        function initNavbarEffect() {
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 100) {
+                    navbar.style.padding = '0.8rem 0';
+                    navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.5)';
+                } else {
+                    navbar.style.padding = '1.2rem 0';
+                    navbar.style.boxShadow = 'none';
+                }
+            });
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            generateCards();
+            generateContentBlocks();
+            initSmoothScrolling();
+            initNavbarEffect();
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            const cards = document.querySelectorAll('.lesson-card');
+            cards.forEach(card => {
+                card.classList.remove('visible');
+            });
+            
+            const contentBlocks = document.querySelectorAll('.content-block');
+            contentBlocks.forEach(block => {
+                block.classList.remove('visible');
+            });
+            
+            setTimeout(() => {
+                initCardAnimations();
+                initContentAnimations();
+            }, 100);
+        });
+    </script>
+</body>
+</html>

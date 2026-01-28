@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Power of Discipline – Habits, Focus, and Success</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-orange: #ff6b35;
+            --primary-yellow: #ffd166;
+            --accent-red: #ef476f;
+            --accent-teal: #06d6a0;
+            --dark-bg: #121212;
+            --card-bg: #1e1e1e;
+            --text-light: #f8f9fa;
+            --text-muted: #adb5bd;
+            --gradient-warm: linear-gradient(135deg, #ff6b35 0%, #ffd166 100%);
+            --gradient-card: linear-gradient(145deg, #2a2a2a 0%, #1e1e1e 100%);
+            --shadow-soft: 0 8px 30px rgba(255, 107, 53, 0.12);
+            --shadow-hover: 0 15px 40px rgba(255, 107, 53, 0.2);
+            --border-radius: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 0;
+            border-bottom: 1px solid rgba(255, 107, 53, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand i {
+            color: var(--primary-orange);
+            margin-right: 10px;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            font-weight: 500;
+            margin: 0 0.8rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-orange);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-warm);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(18, 18, 18, 0.95) 0%, rgba(30, 30, 30, 0.95) 100%), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M0,50 Q25,25 50,50 T100,50" stroke="rgba(255,107,53,0.05)" fill="none" stroke-width="2"/></svg>');
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary-orange), var(--primary-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            line-height: 1.8;
+            padding-left: 1.5rem;
+            border-left: 4px solid var(--primary-orange);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-orange);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--primary-orange);
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-20px) translateX(-50%); }
+            60% { transform: translateY(-10px) translateX(-50%); }
+        }
+
+        /* Lessons Section */
+        .lessons-section {
+            padding: 6rem 0;
+            background-color: var(--dark-bg);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: var(--gradient-warm);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 2rem auto 0;
+        }
+
+        /* Cards */
+        .lesson-card {
+            background: var(--gradient-card);
+            border-radius: var(--border-radius);
+            padding: 2.2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 107, 53, 0.1);
+            opacity: 0;
+            transform: translateY(30px);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient-warm);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lesson-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(255, 107, 53, 0.3);
+        }
+
+        .lesson-card:hover::before {
+            opacity: 1;
+        }
+
+        .lesson-number {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-warm);
+            color: var(--dark-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .lesson-title {
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            color: var(--text-light);
+            line-height: 1.3;
+            font-weight: 700;
+        }
+
+        .lesson-punchline {
+            font-style: italic;
+            color: var(--primary-yellow);
+            font-weight: 500;
+            margin-bottom: 1.8rem;
+            padding-left: 1.2rem;
+            border-left: 3px solid var(--primary-yellow);
+            line-height: 1.5;
+            font-size: 1.1rem;
+        }
+
+        .lesson-points {
+            margin-bottom: 2rem;
+        }
+
+        .point-item {
+            display: flex;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            align-items: flex-start;
+        }
+
+        .point-item i {
+            color: var(--accent-teal);
+            margin-right: 1rem;
+            margin-top: 0.3rem;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+
+        .example-box {
+            background: rgba(255, 107, 53, 0.05);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+            border: 1px solid rgba(255, 107, 53, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .example-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-warm);
+        }
+
+        .example-title {
+            font-weight: 600;
+            color: var(--primary-orange);
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .example-title i {
+            margin-right: 8px;
+        }
+
+        .example-text {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Principles Section */
+        .principles-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(18, 18, 18, 0.95) 100%);
+            border-top: 1px solid rgba(255, 107, 53, 0.1);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.1);
+        }
+
+        .principle-card {
+            background: var(--gradient-card);
+            border-radius: var(--border-radius);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 107, 53, 0.1);
+            height: 100%;
+        }
+
+        .principle-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(255, 107, 53, 0.3);
+        }
+
+        .principle-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-warm);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--dark-bg);
+            font-size: 2rem;
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .principle-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .principle-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            padding: 6rem 0;
+            background-color: var(--dark-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 107, 53, 0.05) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .quote-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .quote-text {
+            font-size: 2rem;
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.5;
+            position: relative;
+            padding: 0 3rem;
+        }
+
+        .quote-text::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 0;
+            font-size: 5rem;
+            color: var(--primary-orange);
+            opacity: 0.3;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .quote-text::after {
+            content: '"';
+            position: absolute;
+            bottom: -40px;
+            right: 0;
+            font-size: 5rem;
+            color: var(--primary-orange);
+            opacity: 0.3;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .quote-author {
+            color: var(--primary-yellow);
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #0a0a0a 0%, #121212 100%);
+            color: var(--text-light);
+            padding: 4rem 0 2rem;
+            border-top: 1px solid rgba(255, 107, 53, 0.1);
+        }
+
+        .footer-brand {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-brand i {
+            color: var(--primary-orange);
+            margin-right: 10px;
+        }
+
+        .footer-description {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-orange);
+        }
+
+        .footer-note {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-stats {
+                gap: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+                margin-top: 3rem;
+            }
+            
+            .stat-item {
+                text-align: left;
+            }
+            
+            .lesson-card {
+                padding: 1.8rem;
+            }
+            
+            .quote-text {
+                font-size: 1.6rem;
+                padding: 0 1rem;
+            }
+            
+            .quote-text::before,
+            .quote-text::after {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .lesson-title {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-warm);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, #ff8b35 100%);
+        }
+
+        /* Selection */
+        ::selection {
+            background-color: rgba(255, 107, 53, 0.3);
+            color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-fire"></i>
+                The Power of Discipline
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#hero">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#lessons">Lessons</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#principles">Principles</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#quote">Inspiration</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <div class="hero-content">
+                        <h1 class="hero-title">The Power of Discipline</h1>
+                        <h2 class="hero-subtitle">Habits, Focus, and Success</h2>
+                        <p class="hero-tagline">
+                            Discipline is the bridge between goals and accomplishment. 
+                            Learn how to build unbreakable habits, master your focus, 
+                            and achieve extraordinary success through consistent action.
+                        </p>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">21</div>
+                                <div class="stat-label">Days to Form a Habit</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">90</div>
+                                <div class="stat-label">Days to Master Discipline</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">100%</div>
+                                <div class="stat-label">Success Rate with Consistency</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator" onclick="scrollToLessons()">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Lessons Section -->
+    <section id="lessons" class="lessons-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Core Discipline Lessons</h2>
+                <p class="section-subtitle">
+                    Master the art of self-control and consistency with these fundamental principles explained in simple Hinglish
+                </p>
+            </div>
+            <div class="row" id="cardsContainer">
+                <!-- Cards will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Principles Section -->
+    <section id="principles" class="principles-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Key Principles of Discipline</h2>
+                <p class="section-subtitle">
+                    Foundational truths that make discipline sustainable and effective
+                </p>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Mind Over Moment</h3>
+                        <p>Your future self will thank you for the decisions your present self makes today. Think long-term, act consistently.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h3>Small Daily Wins</h3>
+                        <p>Massive success comes from small, daily disciplines. 1% improvement every day leads to 37x improvement in a year.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h3>The Compound Effect</h3>
+                        <p>Consistent action compounds over time. Your habits today determine your success tomorrow.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Focus on Systems</h3>
+                        <p>Don't just set goals, build systems. Goals are about results you want, systems are about processes that lead to results.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Willpower is a Muscle</h3>
+                        <p>Willpower gets stronger with use. Start small, be consistent, and watch your self-control grow exponentially.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <h3>Embrace Discomfort</h3>
+                        <p>Growth happens outside your comfort zone. The pain of discipline weighs ounces, the pain of regret weighs tons.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section id="quote" class="quote-section">
+        <div class="container">
+            <div class="quote-content">
+                <p class="quote-text">
+                    Discipline is choosing between what you want now and what you want most. 
+                    It's the foundation upon which all success is built.
+                </p>
+                <div class="quote-author">- The Power of Discipline -</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="footer-brand">
+                        <i class="fas fa-fire"></i>
+                        The Power of Discipline
+                    </div>
+                    <p class="footer-description">
+                        Master the art of self-control, build unbreakable habits, and achieve extraordinary success through consistent action and disciplined living.
+                    </p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="footer-links">
+                        <a href="#hero">Home</a>
+                        <a href="#lessons">Lessons</a>
+                        <a href="#principles">Principles</a>
+                        <a href="#quote">Inspiration</a>
+                    </div>
+                    <p class="footer-note">
+                        This educational project presents key concepts about discipline, habits, and success in simple Hinglish for better understanding and application. Made with Love by ShayanKhan (ShaniCodes-Star)
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Power of Discipline – Habits, Focus, and Success. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+// Data array containing all discipline lessons
+const lessonsData = [
+    {
+        number: 1,
+        title: "21 Din Ka Rule – Habit Formation",
+        punchline: "Koi bhi habit 21 din consistent practice se automatic ban jati hai",
+        points: [
+            "21 din tak roz same time par same action karo",
+            "First week hardest hoti hai, uske baad automatic ho jata hai",
+            "Miss mat karo, agar ek din miss ho gaya toh restart mat karo, continue karo",
+            "Small start karo - 5 minutes daily is better than 1 hour once a week"
+        ],
+        example: "Real Life: Subah 6 baje uthna hai? Pehle 21 din alarm lagao aur utho. 22nd din aapko alarm ki need nahi padegi."
+    },
+    {
+        number: 2,
+        title: "The Two-Minute Rule",
+        punchline: "Agar koi kaam 2 minute mein ho sakta hai, abhi karo",
+        points: [
+            "Procrastination ka sabse bada solution",
+            "Chhote tasks immediately karo, taaki woh bade na ban jaye",
+            "Brain ko train karo: immediate action = immediate reward",
+            "Kaam shuru karne ka 80% struggle first 2 minutes mein hota hai"
+        ],
+        example: "Real Life: Books shelf par rakhni hai? Abhi uthao aur rakh do. 2 minute ka kaam kal tak postpone karke 2 hour ka mental burden ban jayega."
+    },
+    {
+        number: 3,
+        title: "Willpower Bank Concept",
+        punchline: "Willpower ek limited resource hai, use wisely spend karo",
+        points: [
+            "Subah willpower maximum hoti hai",
+            "Important decisions subah karo",
+            "Routine decisions ko automate karo (same breakfast, same clothes)",
+            "Temptations se door raho, willpower par rely mat karo"
+        ],
+        example: "Real Life: Diet par ho? Kitchen se chips, chocolate hata do. Willpower use karke resist karne se behtar hai ki temptation hi na ho."
+    },
+    {
+        number: 4,
+        title: "Environment Design",
+        punchline: "Aapka environment aapke habits ko shape karta hai",
+        points: [
+            "Good habits ko easy banao (gym clothes pehle se ready rakho)",
+            "Bad habits ko difficult banao (phone bedroom se dur rakho)",
+            "Visual cues use karo (water bottle desk par rakho)",
+            "Social environment choose karo - disciplined logon ke saath time spend karo"
+        ],
+        example: "Real Life: Padhna hai? Study table par books open rakho. Phone another room mein charge karo. Environment aapko automatically study ki taraf le jayega."
+    },
+    {
+        number: 5,
+        title: "The 5-Second Rule",
+        punchline: "Decision lene ke 5 second ke andar action lo",
+        points: [
+            "Brain 5 second mein excuses banane lagta hai",
+            "5...4...3...2...1...GO! Countdown karo aur action lo",
+            "Overthinking ko band karo, acting start karo",
+            "Ye rule especially useful hai morning routine ke liye"
+        ],
+        example: "Real Life: Gym jaana hai? Alarm bajte hi 5-4-3-2-1 count karo aur bed se uth jao. Excuses banne se pehle action le lo."
+    },
+    {
+        number: 6,
+        title: "Keystone Habits",
+        punchline: "Ek aisi habit jo aur sab habits ko improve kare",
+        points: [
+            "Morning exercise - poora din productive banata hai",
+            "Daily planning - sab tasks organized rehte hain",
+            "Meditation - focus aur patience improve hota hai",
+            "Ek keystone habit identify karo aur uspar focus karo"
+        ],
+        example: "Real Life: Subah 30 minute exercise shuru kiya. Automatically healthy khana, early sleeping, better productivity follow ho gayi."
+    },
+    {
+        number: 7,
+        title: "The 80/20 Rule of Discipline",
+        punchline: "20% efforts 80% results dete hain",
+        points: [
+            "Identify the 20% activities that give 80% results",
+            "Unpar focus karo, baaki 80% activities minimize karo",
+            "Quality over quantity - 1 hour focused work > 4 hours distracted work",
+            "Regularly analyze: 'Is this in my 20%?'"
+        ],
+        example: "Real Life: Business mein 20% clients 80% revenue dete hain. Unki service par focus karo. 80% clients jo 20% revenue dete hain, unko automate karo."
+    },
+    {
+        number: 8,
+        title: "Habit Stacking",
+        punchline: "Nayi habit ko purani habit se attach karo",
+        points: [
+            "After [CURRENT HABIT], I will [NEW HABIT]",
+            "Example: Brush karne ke baad, 2 minute meditation karunga",
+            "Linking makes new habits easier to remember and do",
+            "Stack small habits to create powerful routines"
+        ],
+        example: "Real Life: Morning routine: Utho > Brush karo > Water piyo > 5 min stretch karo > Breakfast karo. Ek ke baad ek automatically follow hoga."
+    },
+    {
+        number: 9,
+        title: "The No-Zero Days Rule",
+        punchline: "Har din kuch na kuch productive karo, chahe kitna hi chhota ho",
+        points: [
+            "Zero days mat hone do - har din progress karo",
+            "Even 1 page padhna, 5 pushups, 10 minute walk counts",
+            "Consistency builds momentum",
+            "Small daily progress > occasional big efforts"
+        ],
+        example: "Real Life: Book likhni hai? Har din 100 words likho. 365 days mein 36,500 words - ek complete book!"
+    },
+    {
+        number: 10,
+        title: "Focus on Systems, Not Goals",
+        punchline: "Goals achieve hote hain, systems follow kiye jaate hain",
+        points: [
+            "Goal: 10 kg weight loss. System: Daily 30 min walk + healthy dinner",
+            "System sustainable hai, goal temporary hai",
+            "Goal se result milta hai, system se identity banati hai",
+            "Become a person who [does the system]"
+        ],
+        example: "Real Life: Goal: Marathon finish. System: Har Sunday long run, Tuesday-Thursday short runs. System follow karo, goal automatically achieve ho jayega."
+    }
+];
+
+
+        // Function to generate cards from data
+        function generateCards() {
+            const container = document.getElementById('cardsContainer');
+            
+            lessonsData.forEach((lesson, index) => {
+                const col = document.createElement('div');
+                col.className = 'col-lg-4 col-md-6';
+                col.style.animationDelay = `${index * 0.1}s`;
+                
+                const pointsHTML = lesson.points.map(point => 
+                    `<div class="point-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>${point}</span>
+                    </div>`
+                ).join('');
+                
+                col.innerHTML = `
+                    <div class="lesson-card" data-index="${index}">
+                        <div class="lesson-number">${lesson.number}</div>
+                        <h3 class="lesson-title">${lesson.title}</h3>
+                        <div class="lesson-punchline">"${lesson.punchline}"</div>
+                        <div class="lesson-points">
+                            ${pointsHTML}
+                        </div>
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-lightbulb"></i>
+                                Real Life Application
+                            </div>
+                            <div class="example-text">${lesson.example}</div>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(col);
+            });
+            
+            // Initialize scroll animations after cards are created
+            initScrollAnimations();
+        }
+
+        // Function to handle scroll animations
+        function initScrollAnimations() {
+            const cards = document.querySelectorAll('.lesson-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const index = entry.target.getAttribute('data-index');
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, index * 100);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+        }
+
+        // Function to scroll to lessons section
+        function scrollToLessons() {
+            document.querySelector('#lessons').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Function to handle smooth scrolling for navigation links
+        function initSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Navbar scroll effect
+        function initNavbarEffect() {
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 100) {
+                    navbar.style.padding = '0.8rem 0';
+                    navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.3)';
+                } else {
+                    navbar.style.padding = '1.2rem 0';
+                    navbar.style.boxShadow = 'none';
+                }
+            });
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            generateCards();
+            initSmoothScrolling();
+            initNavbarEffect();
+            
+            // Add hover effect for cards
+            const cards = document.querySelectorAll('.lesson-card, .principle-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.zIndex = '10';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.zIndex = '1';
+                });
+            });
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            const cards = document.querySelectorAll('.lesson-card');
+            cards.forEach(card => {
+                card.classList.remove('visible');
+            });
+            
+            setTimeout(() => {
+                initScrollAnimations();
+            }, 100);
+        });
+    </script>
+</body>
+</html>

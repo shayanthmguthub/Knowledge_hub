@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Analyze People - Reading Minds & Understanding Behaviour</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --bg-darker: #0a0e14;
+            --bg-card: #12172a;
+            --bg-card-hover: #1b1f2a;
+            --neon-cyan: #00f7ff;
+            --neon-pink: #ff6f61;
+            --neon-gold: #ffd700;
+            --neon-purple: #9d4edd;
+            --neon-green: #00ff9d;
+            --text-light: #f8f9fa;
+            --text-muted: #c9d1d9;
+            --border-color: #30363d;
+            --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.4);
+            --shadow-neon-cyan: 0 0 15px rgba(0, 247, 255, 0.25);
+            --shadow-neon-pink: 0 0 15px rgba(255, 111, 97, 0.25);
+            --shadow-neon-gold: 0 0 15px rgba(255, 215, 0, 0.25);
+            --border-radius: 16px;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .section-padding {
+            padding: 5rem 0;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: rgba(13, 17, 23, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 0;
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+        }
+
+        .navbar-brand {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand i {
+            color: var(--neon-cyan);
+            margin-right: 10px;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            font-weight: 500;
+            margin: 0 0.8rem;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--neon-cyan);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-darker) 100%);
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(0, 247, 255, 0.08) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -20%;
+            width: 60%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 111, 97, 0.05) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.1;
+            text-shadow: 0 5px 15px rgba(0, 247, 255, 0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            line-height: 1.8;
+            padding-left: 1.5rem;
+            border-left: 3px solid var(--neon-pink);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-item:nth-child(2) .stat-number {
+            color: var(--neon-pink);
+            text-shadow: 0 0 10px rgba(255, 111, 97, 0.5);
+        }
+
+        .stat-item:nth-child(3) .stat-number {
+            color: var(--neon-gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--neon-cyan);
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            z-index: 2;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-20px) translateX(-50%); }
+            60% { transform: translateY(-10px) translateX(-50%); }
+        }
+
+        /* Top Insights Section */
+        .top-insights-section {
+            background-color: var(--bg-darker);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 2rem auto 0;
+        }
+
+        /* Cards */
+        .insight-card {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 2.2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+            border: 1px solid var(--border-color);
+            opacity: 0;
+            transform: translateY(30px);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .insight-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 30%, rgba(0, 247, 255, 0.03) 100%);
+            z-index: 0;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .insight-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .insight-card:hover {
+            transform: translateY(-10px);
+            background: var(--bg-card-hover);
+            border-color: rgba(0, 247, 255, 0.2);
+        }
+
+        .insight-card:hover::before {
+            opacity: 1;
+        }
+
+        .insight-card.glow-cyan:hover {
+            box-shadow: var(--shadow-soft), var(--shadow-neon-cyan);
+        }
+
+        .insight-card.glow-pink:hover {
+            box-shadow: var(--shadow-soft), var(--shadow-neon-pink);
+        }
+
+        .insight-card.glow-gold:hover {
+            box-shadow: var(--shadow-soft), var(--shadow-neon-gold);
+        }
+
+        .insight-number {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            color: var(--bg-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 0 15px rgba(0, 247, 255, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .insight-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+            color: var(--text-light);
+            line-height: 1.3;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .insight-punchline {
+            font-style: italic;
+            color: var(--neon-gold);
+            font-weight: 500;
+            margin-bottom: 1.8rem;
+            padding-left: 1.2rem;
+            border-left: 2px solid var(--neon-gold);
+            line-height: 1.5;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .insight-points {
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .point-item {
+            display: flex;
+            margin-bottom: 0.8rem;
+            color: var(--text-muted);
+            align-items: flex-start;
+        }
+
+        .point-item i {
+            margin-right: 1rem;
+            margin-top: 0.2rem;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+
+        .insight-card.glow-cyan .point-item i { color: var(--neon-cyan); }
+        .insight-card.glow-pink .point-item i { color: var(--neon-pink); }
+        .insight-card.glow-gold .point-item i { color: var(--neon-gold); }
+
+        .example-line {
+            background: rgba(27, 31, 42, 0.8);
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            border-left: 3px solid var(--neon-purple);
+            position: relative;
+            z-index: 1;
+        }
+
+        .example-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        /* Detailed Content Section */
+        .detailed-content-section {
+            background-color: var(--bg-dark);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .content-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .content-block {
+            margin-bottom: 4rem;
+            padding: 2.5rem;
+            background: rgba(18, 23, 42, 0.5);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+        }
+
+        .content-block:hover {
+            border-color: rgba(0, 247, 255, 0.2);
+            background: rgba(18, 23, 42, 0.7);
+        }
+
+        .content-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--neon-cyan);
+            display: flex;
+            align-items: center;
+        }
+
+        .content-title i {
+            margin-right: 10px;
+            color: var(--neon-cyan);
+        }
+
+        .content-text {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .content-list {
+            list-style-type: none;
+            padding-left: 0;
+            margin-bottom: 2rem;
+        }
+
+        .content-list li {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .content-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--neon-pink);
+            font-weight: bold;
+        }
+
+        .real-life-example {
+            background: rgba(27, 31, 42, 0.8);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+            border-left: 4px solid var(--neon-gold);
+        }
+
+        .example-title {
+            font-weight: 600;
+            color: var(--neon-gold);
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background: linear-gradient(135deg, #131825 0%, var(--bg-dark) 100%);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .quote-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quote-text {
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.5;
+            position: relative;
+            padding: 0 3rem;
+        }
+
+        .quote-text::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 0;
+            font-size: 5rem;
+            color: var(--neon-cyan);
+            opacity: 0.3;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .quote-text::after {
+            content: '"';
+            position: absolute;
+            bottom: -40px;
+            right: 0;
+            font-size: 5rem;
+            color: var(--neon-pink);
+            opacity: 0.3;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .quote-author {
+            color: var(--neon-gold);
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #090c13 0%, var(--bg-dark) 100%);
+            color: var(--text-light);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-brand {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-brand i {
+            color: var(--neon-cyan);
+            margin-right: 10px;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+
+        .footer-description {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-cyan);
+        }
+
+        .footer-note {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 3.2rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-stats {
+                gap: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+                margin-top: 3rem;
+            }
+            
+            .stat-item {
+                text-align: left;
+            }
+            
+            .insight-card {
+                padding: 1.8rem;
+            }
+            
+            .quote-text {
+                font-size: 1.5rem;
+                padding: 0 1rem;
+            }
+            
+            .quote-text::before,
+            .quote-text::after {
+                font-size: 3rem;
+            }
+            
+            .content-block {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .insight-title {
+                font-size: 1.3rem;
+            }
+            
+            .content-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-gold));
+        }
+
+        /* Selection */
+        ::selection {
+            background-color: rgba(0, 247, 255, 0.3);
+            color: var(--text-light);
+        }
+
+        /* Focus */
+        :focus {
+            outline: 2px solid var(--neon-cyan);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-brain"></i>
+                Analyze People
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#hero">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#top-insights">Top Insights</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#detailed-content">Deep Dive</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#quote">Wisdom</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="hero-content">
+                        <h1 class="hero-title">How to Analyze People</h1>
+                        <h2 class="hero-subtitle">Reading Minds & Understanding Behaviour</h2>
+                        <p class="hero-tagline">
+                            Body language padhne ki science sikho, chehre ke expressions decode karo, 
+                            aur psychological cues samjho taki human behavior accurately interpret kar sako 
+                            aur hidden intentions uncover kar sako.
+                        </p>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">93%</div>
+                                <div class="stat-label">Communication Nonverbal Hai</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">0.25s</div>
+                                <div class="stat-label">Microexpressions Duration</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">7-38-55</div>
+                                <div class="stat-label">Words-Tone-Body Language Rule</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator" onclick="scrollToInsights()">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Top 10 Insights Section -->
+    <section id="top-insights" class="top-insights-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Top 10 Analysis Insights</h2>
+                <p class="section-subtitle">
+                    In essential techniques ko master karo taaki logon ko accurately padh sako aur unke true intentions samajh sako
+                </p>
+            </div>
+            <div class="row" id="cardsContainer">
+                <!-- Cards will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Content Section -->
+    <section id="detailed-content" class="detailed-content-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Deep Dive Analysis</h2>
+                <p class="section-subtitle">
+                    Human behavior analysis techniques ki comprehensive understanding
+                </p>
+            </div>
+            
+            <div class="content-container">
+                <!-- Body Language Analysis -->
+                <div class="content-block">
+                    <h3 class="content-title">
+                        <i class="fas fa-user"></i>
+                        Body Language Analysis
+                    </h3>
+                    <p class="content-text">
+                        Body language woh unspoken communication hai jo true feelings aur intentions reveal karti hai. 
+                        Words ko control kiya ja sakta hai, lekin body movements often genuine emotions leak kar dete hain. 
+                        In signals ko samajhna aapko yeh dekhne mein help karega ki log kya keh rahe hain se zyada important hai ki woh actually kya feel kar rahe hain.
+                    </p>
+                    
+                    <ul class="content-list">
+                        <li><strong>Open vs Closed Posture:</strong> Open posture (arms uncrossed, aapki taraf face karna) receptiveness 
+                        aur comfort indicate karta hai. Closed posture (arms crossed, turning away) defensiveness ya discomfort suggest karta hai. 
+                        Jab koi aapko pasand karta hai ya aapse agree karta hai, toh woh unconsciously open postures adopt karta hai.</li>
+                        
+                        <li><strong>Feet Direction:</strong> Feet often us cheez ki taraf point karte hain jo hum chahte hain ya pasand karte hain. 
+                        Agar conversation ke dauran kisi ke feet dur ki taraf point kar rahe hain, toh woh jana chahte hain. 
+                        Agar feet aapki taraf point kar rahe hain, toh woh engaged aur interested hain. Yeh sabse honest body signals mein se ek hai 
+                        kyunki hum apne feet ko rarely control karte hain.</li>
+                        
+                        <li><strong>Mirroring Behavior:</strong> Jab log kisi ko pasand karte hain ya agree karte hain, toh woh unconsciously 
+                        unke gestures, posture, ya speech patterns ki copy karte hain. Yeh "mirroring" rapport build karta hai. 
+                        Isko test karo apna posture change karke aur dekho ki kya woh kuch minutes mein follow karta hai.</li>
+                        
+                        <li><strong>Hand-to-Face Gestures:</strong> Face ko haath lagana often deception, anxiety, ya discomfort indicate karta hai. 
+                        Mouth ko cover karna lying ya holding back suggest karta hai. Nose ko touch karna anxiety indicate karta hai. 
+                        Eyes ko rub karna matlab hai ki woh jo sun rahe hain ya dekh rahe hain usse uncomfortable hain.</li>
+                        
+                        <li><strong>Personal Space Invasion:</strong> Observe karo ki log kaise react karte hain jab aap unki personal space mein 
+                        thoda sa invade karte ho. Agar woh lean back karte hain ya distance create karte hain, toh woh uncomfortable hain. 
+                        Agar woh position maintain karte hain, toh woh aapse comfortable hain. Agar woh lean in karte hain, toh woh bahut engaged hain.</li>
+                    </ul>
+                    
+                    <div class="real-life-example">
+                        <div class="example-title">Real-Life Application</div>
+                        <p class="example-text">
+                            Job interview mein, notice karo ki candidate ke feet door ki taraf point kar rahe hain (jaana chahte hain) 
+                            ya aapki taraf point kar rahe hain (engaged). Agar woh aapke posture changes ko mirror karte hain, 
+                            toh woh rapport build kar rahe hain. Agar woh certain questions ke jawab dete hue frequently face ko touch karte hain, 
+                            toh woh might be anxious ya deceptive about those topics.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Facial Expressions & Microexpressions -->
+                <div class="content-block">
+                    <h3 class="content-title">
+                        <i class="fas fa-smile"></i>
+                        Facial Expressions & Microexpressions
+                    </h3>
+                    <p class="content-text">
+                        Face 10,000 se zyada expressions produce kar sakta hai, lekin sirf 7 universal hain across all cultures. 
+                        Microexpressions brief, involuntary facial expressions hain jo true emotions reveal karte hain 
+                        before the conscious mind can control them.
+                    </p>
+                    
+                    <ul class="content-list">
+                        <li><strong>The 7 Universal Expressions:</strong> Happiness, Sadness, Fear, Anger, Surprise, 
+                        Disgust, aur Contempt. Yeh hardwired hain hamari biology mein aur same dikhte hain across all 
+                        human cultures. Inhe recognize karna seekhna fundamental hai logon ko padhne ke liye.</li>
+                        
+                        <li><strong>Microexpressions Duration:</strong> Yeh chehre par 1/25th to 1/5th second mein flash ho jaate hain. 
+                        Yeh tab hote hain jab koi emotion conceal karne ki koshish karta hai lekin woh leak ho jaata hai. 
+                        Practice se, aap in quick reveals of true feelings ko spot kar sakte hain.</li>
+                        
+                        <li><strong>Genuine vs Fake Smiles:</strong> Ek real smile (Duchenne smile) dono mouth aur eyes involve karta hai. 
+                        Eyes ke corners crinkle hote hain, "crow's feet" create karte hain. Fake smiles sirf mouth involve karte hain. 
+                        Eyes unchanged rehte hain, revealing that the smile is not genuine.</li>
+                        
+                        <li><strong>Asymmetrical Expressions:</strong> Jab emotions genuinely feel kiye jaate hain, facial 
+                        expressions usually symmetrical hote hain. Asymmetrical expressions (chehre ka ek side zyada emotion dikhana) 
+                        often forced ya fake emotions indicate karte hain.</li>
+                        
+                        <li><strong>Eye Expression Analysis:</strong> Eyes emotional states reveal karti hain. Widened eyes 
+                        surprise ya fear indicate karte hain. Narrowed eyes suspicion ya concentration suggest karte hain. 
+                        Rapid blinking stress ya deception signal kar sakta hai. Looking down often submission ya guilt show karta hai.</li>
+                    </ul>
+                    
+                    <div class="real-life-example">
+                        <div class="example-title">Real-Life Application</div>
+                        <p class="example-text">
+                            Jab koi gift receive karta hai, unki immediate reaction dekho. Agar disgust ka microexpression 
+                            ek split second ke liye flash ho before they say "thank you", toh unhe gift pasand nahi aaya. 
+                            Negotiations mein, agar koi kehta hai ki woh deal se happy hain lekin anger ka microexpression dikhata hai, 
+                            toh woh actually dissatisfied hain.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Voice & Speech Analysis -->
+                <div class="content-block">
+                    <h3 class="content-title">
+                        <i class="fas fa-volume-up"></i>
+                        Voice & Speech Analysis
+                    </h3>
+                    <p class="content-text">
+                        Kuch kaise kaha ja raha hai often usse zyada matter karta hai ki kya kaha ja raha hai. Voice tone, pitch, pace, aur 
+                        patterns emotional states, truthfulness, aur confidence levels reveal karte hain jo words alone cannot.
+                    </p>
+                    
+                    <ul class="content-list">
+                        <li><strong>Pitch Changes:</strong> Jab log emotional ho jaate hain (excited, anxious, ya angry), 
+                        unka vocal pitch usually badh jaata hai. Jab woh confident, authoritative, ya relaxed hote hain, unka pitch 
+                        low hota hai. Sudden pitch changes often emotional triggers indicate karte hain.</li>
+                        
+                        <li><strong>Speech Pace Analysis:</strong> Fast speech excitement, anxiety, ya deception indicate kar sakta hai 
+                        (trying to get through a lie quickly). Slow, deliberate speech often confidence, authority, ya careful thought dikhata hai. 
+                        Sudden slowing on specific topics may indicate deception.</li>
+                        
+                        <li><strong>Filler Words Frequency:</strong> "Um," "uh," "like," "you know" increase jab 
+                        koi uncertain, unprepared, ya deceptive ho. Jabki everyone filler words use karta hai, 
+                        unki frequency ka sudden increase during specific topics discomfort signal karta hai us subject se.</li>
+                        
+                        <li><strong>Pausing Patterns:</strong> Strategic pauses careful thought indicate kar sakte hain, lekin 
+                        unnatural pauses before answers fabrication suggest kar sakte hain. Suno ki pauses questions ke before aate hain 
+                        ya during responses mein aate hain jinhe unhe well know hona chahiye.</li>
+                        
+                        <li><strong>Volume Variations:</strong> Volume increase karna often passion, excitement, 
+                        ya anger indicate karta hai. Volume decrease karna uncertainty, submission, ya deceit show kar sakta hai. 
+                        Log often jhooth bolte hue softly bolte hain taki apni deception par attention na jaye.</li>
+                    </ul>
+                    
+                    <div class="real-life-example">
+                        <div class="example-title">Real-Life Application</div>
+                        <p class="example-text">
+                            Relationship mein, agar aapke partner ki voice pitch suddenly badh jaati hai jab woh specific friend ke baare mein baat karte hain, 
+                            toh unhe might have strong feelings about that person. Interrogation ke dauran, agar suspect ki speech pace dramatically slow ho jaati hai 
+                            jab woh jawab dete hain ki kal raat woh kahan the, toh woh might be fabricating the story.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Psychological Patterns & Habit Analysis -->
+                <div class="content-block">
+                    <h3 class="content-title">
+                        <i class="fas fa-psychology"></i>
+                        Psychological Patterns & Habit Analysis
+                    </h3>
+                    <p class="content-text">
+                        Momentary expressions aur gestures se beyond, long-term behavioral patterns personality, 
+                        values, aur true character reveal karte hain. Yeh patterns consistently fake karna difficult hai 
+                        aur deeper insight dete hain ki koi actually kaun hai.
+                    </p>
+                    
+                    <ul class="content-list">
+                        <li><strong>Consistency Patterns:</strong> Words aur actions ke beech consistency dekho over time. 
+                        Log temporarily behavior fake kar sakte hain, lekin deception mein consistency maintain karna difficult hai. 
+                        Stated values aur actual behavior ke beech inconsistencies true priorities reveal karte hain.</li>
+                        
+                        <li><strong>Stress Response Patterns:</strong> Koi stress kaise handle karta hai uska true character reveal karta hai. 
+                        Kuch calm aur solution-focused ho jaate hain, kuch emotional aur reactive ho jaate hain, 
+                        jabki kuch withdrawn ho jaate hain. Unke patterns ko observe karo under pressure.</li>
+                        
+                        <li><strong>Decision-Making Styles:</strong> Kya person decisions impulsively leta hai ya analytically? 
+                        Kya woh others' feelings consider karta hai ya sirf logic par focus karta hai? 
+                        Unke decision patterns values aur priorities reveal karte hain jo might not be stated outright.</li>
+                        
+                        <li><strong>Habitual Gestures:</strong> Har kisi ke habitual gestures hote hain (hair ko touch karna, glasses adjust karna, fingers tap karna). 
+                        In habits mein changes under specific circumstances emotional states indicate kar sakte hain. 
+                        For example, hair-touching ka increase attraction ya anxiety signal kar sakta hai.</li>
+                        
+                        <li><strong>Baseline Behavior Establishment:</strong> Pehle kisi ka normal behavior patterns observe karo relaxed situations mein. 
+                        Phir is baseline se deviations notice karo. Unke normal patterns se changes emotional ya psychological shifts indicate karte hain.</li>
+                    </ul>
+                    
+                    <div class="real-life-example">
+                        <div class="example-title">Real-Life Application</div>
+                        <p class="example-text">
+                            Agar koi kehta hai ki woh honesty value karte hain lekin aap unhe repeatedly small lies mein pakadte hain, 
+                            unka pattern reveal karta hai ki woh actually honesty prioritize nahi karte. Hiring mein, dekho ki candidates 
+                            unexpected questions kaise handle karte hain - unke stress response patterns reveal karte hain ki woh workplace pressure kaise handle karenge.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section id="quote" class="quote-section section-padding">
+        <div class="container">
+            <div class="quote-content">
+                <p class="quote-text">
+                    Communication mein sabse important cheez woh hai jo nahi kaha ja raha. 
+                    Jo lips conceal karte hain, body reveal kar deti hai.
+                </p>
+                <div class="quote-author">- The Art of People Reading -</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="footer-brand">
+                        <i class="fas fa-brain"></i>
+                        Analyze People With Dark Psychology
+                    </div>
+                    <p class="footer-description">
+                        Body language, facial expressions, voice analysis, aur psychological patterns ke through logon ko padhne ki science sikho. 
+                        Samjho ki log kya nahi keh rahe.
+                    </p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="footer-links">
+                        <a href="#hero">Home</a>
+                        <a href="#top-insights">Top Insights</a>
+                        <a href="#detailed-content">Deep Dive</a>
+                        <a href="#quote">Wisdom</a>
+                    </div>
+                    <p class="footer-note">
+                        Yeh educational project psychological analysis techniques ko simple language mein present karta hai 
+                        better understanding aur practical application ke liye daily life mein. Site made by ShayanKhan (ShaniCodes-Star)- Founder Exyton Solutions
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 How to Analyze People - Reading Minds & Understanding Behaviour. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Data array containing top 10 insights
+        const insightsData = [
+            {
+                number: 1,
+                title: "7-38-55 Communication Rule",
+                glow: "glow-cyan",
+                punchline: "Words se zyada tone aur body language important hai",
+                points: [
+                    "7% communication words se hota hai",
+                    "38% tone of voice se hota hai",
+                    "55% body language se hota hai",
+                    "Agar words aur body language match nahi, body language sach hai"
+                ],
+                example: "Koi keh raha hai 'I'm fine' lekin shoulders down hain - actually fine nahi hai."
+            },
+            {
+                number: 2,
+                title: "Microexpressions - 0.25 Seconds",
+                glow: "glow-pink",
+                punchline: "Face pe 0.25 second mein real emotion dikh jata hai",
+                points: [
+                    "Microexpressions uncontrollable hote hain",
+                    "0.25 seconds tak rehte hain",
+                    "7 universal emotions across all cultures",
+                    "Practice se pakad sakte ho"
+                ],
+                example: "Gift dete hue 0.25s disgust expression = gift pasand nahi aaya."
+            },
+            {
+                number: 3,
+                title: "Eye Movement Patterns (NLP)",
+                glow: "glow-gold",
+                punchline: "Aankhon ka movement bata deta hai kya soch raha hai",
+                points: [
+                    "Up-left: Visual memory recall",
+                    "Up-right: Visual creation",
+                    "Left: Auditory memory",
+                    "Right: Auditory creation"
+                ],
+                example: "'Kal kya kiya?' - agar aankhein up-right gayi, jhooth bol raha hai."
+            },
+            {
+                number: 4,
+                title: "Feet Position - Honest Direction",
+                glow: "glow-cyan",
+                punchline: "Pair ki direction bata deti hai kahan jana chahte hain",
+                points: [
+                    "Feet point toward what we want/like",
+                    "Feet point away from what we dislike",
+                    "Body towards you but feet away = wants to leave",
+                    "Most honest body signal"
+                ],
+                example: "Meeting mein baith kar, left foot door ki taraf = meeting se nikalna chahta hai."
+            },
+            {
+                number: 5,
+                title: "Voice Pitch Analysis",
+                glow: "glow-pink",
+                punchline: "Awaz ka pitch badalna emotions ka pata deta hai",
+                points: [
+                    "High pitch: Excitement, anxiety, fear",
+                    "Low pitch: Confidence, authority, anger",
+                    "Pitch going up: Questioning, uncertainty",
+                    "Pitch going down: Statement, certainty"
+                ],
+                example: "Normal baat karte hue suddenly pitch up = emotional trigger."
+            },
+            {
+                number: 6,
+                title: "Mirroring - Rapport Test",
+                glow: "glow-gold",
+                punchline: "Log unconsciously unko pasand karne walon ki copy karte hain",
+                points: [
+                    "Mirroring means rapport building",
+                    "Unconsciously ho raha hai",
+                    "Posture, gestures, tone mirror karte hain",
+                    "Test: Apna posture badlo, dekho copy karta hai ya nahi"
+                ],
+                example: "Meeting mein aap cross legs karte ho, woh bhi karta hai = rapport build ho raha."
+            },
+            {
+                number: 7,
+                title: "Hand-to-Face Gestures",
+                glow: "glow-cyan",
+                punchline: "Muh par haath lagna anxiety ya deception ka sign hai",
+                points: [
+                    "Mouth cover: Jhooth bolne ki koshish",
+                    "Nose touch: Anxiety, discomfort",
+                    "Eye rub: Sach sunkar uncomfortable",
+                    "Neck scratch: Uncertainty, doubt"
+                ],
+                example: "'Kal office nahi aaya...' kehte hue mouth par haath = jhooth bol raha."
+            },
+            {
+                number: 8,
+                title: "Pupil Dilation - Interest Meter",
+                glow: "glow-pink",
+                punchline: "Pupil khulna ya simatna interest level bata deta hai",
+                points: [
+                    "Pupils dilate when interested/liking",
+                    "Pupils constrict when disliking/uncomfortable",
+                    "Cannot be consciously controlled",
+                    "Most honest physiological response"
+                ],
+                example: "Shopping mein product dekhte hue pupil dilate = product pasand aaya."
+            },
+            {
+                number: 9,
+                title: "Baseline Behavior Analysis",
+                glow: "glow-gold",
+                punchline: "Pehle normal behavior establish karo, phir changes dekho",
+                points: [
+                    "First observe normal behavior (baseline)",
+                    "Then look for deviations from baseline",
+                    "Behavior change = Emotional/mental state change",
+                    "Compare to self, not to others"
+                ],
+                example: "Normally calm person suddenly fidgety = kuch tension hai."
+            },
+            {
+                number: 10,
+                title: "Verbal vs Non-Verbal Congruence",
+                glow: "glow-cyan",
+                punchline: "Jo keh raha hai aur jo dikh raha hai, match karte hain?",
+                points: [
+                    "Always check if words match body language",
+                    "Incongruence = deception or internal conflict",
+                    "Trust non-verbal over verbal when they don't match",
+                    "Incongruence points to real feelings"
+                ],
+                example: "'Mujhe idea pasand hai' kehte hue arms crossed, leaning back = actually pasand nahi."
+            }
+        ];
+
+        // Function to generate cards from data
+        function generateCards() {
+            const container = document.getElementById('cardsContainer');
+            
+            insightsData.forEach((insight, index) => {
+                const col = document.createElement('div');
+                col.className = 'col-lg-4 col-md-6';
+                
+                const pointsHTML = insight.points.map(point => 
+                    `<div class="point-item">
+                        <i class="fas fa-check"></i>
+                        <span>${point}</span>
+                    </div>`
+                ).join('');
+                
+                col.innerHTML = `
+                    <div class="insight-card ${insight.glow}" data-index="${index}">
+                        <div class="insight-number">${insight.number}</div>
+                        <h3 class="insight-title">${insight.title}</h3>
+                        <div class="insight-punchline">"${insight.punchline}"</div>
+                        <div class="insight-points">
+                            ${pointsHTML}
+                        </div>
+                        <div class="example-line">
+                            <div class="example-text">${insight.example}</div>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(col);
+            });
+            
+            // Initialize scroll animations after cards are created
+            initScrollAnimations();
+        }
+
+        // Function to handle scroll animations
+        function initScrollAnimations() {
+            const cards = document.querySelectorAll('.insight-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const index = entry.target.getAttribute('data-index');
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, index * 100);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+        }
+
+        // Function to scroll to insights section
+        function scrollToInsights() {
+            document.querySelector('#top-insights').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Function to handle smooth scrolling for navigation links
+        function initSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Navbar scroll effect
+        function initNavbarEffect() {
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 100) {
+                    navbar.style.padding = '0.8rem 0';
+                    navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.5)';
+                } else {
+                    navbar.style.padding = '1.2rem 0';
+                    navbar.style.boxShadow = 'none';
+                }
+            });
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            generateCards();
+            initSmoothScrolling();
+            initNavbarEffect();
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            const cards = document.querySelectorAll('.insight-card');
+            cards.forEach(card => {
+                card.classList.remove('visible');
+            });
+            
+            setTimeout(() => {
+                initScrollAnimations();
+            }, 100);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero to One – Startup Lessons & Innovation Mindset</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #0d1117;
+            --card-bg: #12172a;
+            --secondary-bg: #1b1f2a;
+            --neon-cyan: #00f7ff;
+            --neon-pink: #ff6f61;
+            --neon-yellow: #ffd700;
+            --text-light: #f8f9fa;
+            --text-muted: #adb5bd;
+            --pastel-blue: #7cb9e8;
+            --pastel-green: #90ee90;
+            --border-radius: 16px;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--secondary-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-cyan);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-yellow);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--secondary-bg) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 247, 255, 0.05) 0%, rgba(0, 0, 0, 0) 70%);
+            top: -50%;
+            left: -50%;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes textGlow {
+            from {
+                text-shadow: 0 0 10px rgba(0, 247, 255, 0.2);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(0, 247, 255, 0.4), 0 0 30px rgba(0, 247, 255, 0.2);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--neon-cyan);
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+
+        /* Cards Section */
+        .cards-section {
+            padding: 5rem 2rem;
+            background-color: var(--dark-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-light);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+
+        /* Card Styles */
+        .card-container {
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .card-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .lesson-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            height: 100%;
+            transition: all var(--transition-speed) ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+            opacity: 0.7;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 247, 255, 0.1),
+                        0 0 20px rgba(255, 111, 97, 0.05);
+            border-color: rgba(0, 247, 255, 0.2);
+        }
+
+        .card-header {
+            padding: 1.5rem 1.5rem 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--neon-yellow);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .card-title i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+            color: var(--neon-cyan);
+        }
+
+        .card-subtitle {
+            font-size: 1rem;
+            color: var(--pastel-blue);
+            font-style: italic;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-text {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-list {
+            list-style-type: none;
+            padding-left: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-list li {
+            padding: 0.5rem 0;
+            color: var(--text-light);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .card-list li::before {
+            content: '•';
+            color: var(--neon-cyan);
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: 0.2rem;
+        }
+
+        .card-example {
+            background: rgba(0, 247, 255, 0.05);
+            border-left: 3px solid var(--neon-pink);
+            padding: 1rem;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            margin-top: 1rem;
+        }
+
+        .example-title {
+            font-weight: 600;
+            color: var(--pastel-green);
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .example-title i {
+            margin-right: 8px;
+            font-size: 0.9rem;
+        }
+
+        .example-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--secondary-bg);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer p {
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--neon-cyan);
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-yellow);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .card-title {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .cards-section {
+                padding: 3rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Zero to One</h1>
+            <p class="hero-subtitle">Startup Lessons & Innovation Mindset - Peter Thiel ki revolutionary concepts ko Hinglish mein samjhein</p>
+            <div class="mt-4">
+                <span class="badge bg-dark me-2" style="border: 1px solid var(--neon-cyan); color: var(--neon-cyan);">Monopoly vs Competition</span>
+                <span class="badge bg-dark me-2" style="border: 1px solid var(--neon-pink); color: var(--neon-pink);">Innovation Secrets</span>
+                <span class="badge bg-dark" style="border: 1px solid var(--neon-yellow); color: var(--neon-yellow);">Future Thinking</span>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Cards Section -->
+    <section class="cards-section">
+        <div class="container">
+            <h2 class="section-title">Zero to One ke Major Insights</h2>
+            <div class="row" id="cards-container">
+                <!-- Cards will be generated dynamically by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Zero to One – Startup Lessons & Innovation Mindset</p>
+            <p>Zero to One Peter Theil Book in Simple and Easy to Understand Way. Made by ShayanKhan (ShaniCodes-Star)</p>
+            <div class="footer-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Data for cards - all insights from Zero to One in Hinglish
+        const lessonsData = [
+            {
+                id: 1,
+                title: "1. Zero to One ka Concept",
+                subtitle: "Competition se bachna, innovation karo",
+                description: "Zero to One matlab kuch naya create karna, 1 to N matlab existing cheez ko improve karna. Real value creation zero to one mein hai.",
+                bullets: [
+                    "Technology innovation zero to one hai",
+                    "Globalization 1 to N hai (existing cheez ko different markets mein le jana)",
+                    "Asli progress zero se one ki taraf hota hai",
+                    "Copy karna easy hai, create karna difficult"
+                ],
+                example: {
+                    title: "Real-life Example",
+                    text: "iPhone zero to one tha - pehla smartphone. Baaki sab smartphones 1 to N the - incremental improvements."
+                },
+                icon: "fas fa-rocket",
+                color: "#00f7ff"
+            },
+            {
+                id: 2,
+                title: "2. Monopoly vs Competition",
+                subtitle: "Competition se bachna, monopoly banana",
+                description: "Competition profits ko khatm kar deti hai. Monopoly businesses long-term profits generate karte hain.",
+                bullets: [
+                    "Monopoly ka matlab exclusive control over something",
+                    "Competitive markets mein sab struggle karte hain",
+                    "Apne aap ko unique banao, copy mat karo",
+                    "Monopoly wale businesses future par invest kar sakte hain"
+                ],
+                example: {
+                    title: "Real-life Example",
+                    text: "Google search engine par monopoly rakhta hai. Isliye unka profit margin bahut high hai."
+                },
+                icon: "fas fa-crown",
+                color: "#ffd700"
+            },
+            {
+                id: 3,
+                title: "3. Chhota Start, Bada Socho",
+                subtitle: "Small markets capture karo, phir expand karo",
+                description: "Kisi chhoti jagah se start karo, wahan monopoly banao, phir slowly adjacent markets mein expand karo.",
+                bullets: [
+                    "Beginning mein chhota market choose karo",
+                    "Pehle dominate karo, phir expand karo",
+                    "Facebook Harvard se start hua, phir duniya tak pahuncha",
+                    "Niche market mein monopoly asaan hai"
+                ],
+                example: {
+                    title: "Real-life Example",
+                    text: "Amazon books se start hua, phir gradually everything store ban gaya."
+                },
+                icon: "fas fa-chevron-up",
+                color: "#ff6f61"
+            },
+            {
+                id: 4,
+                title: "4. Luck vs Planning",
+                subtitle: "Future unpredictable nahi, definite nahi",
+                description: "Log sochte hain future unpredictable hai, lekin definite future banana aapke haath mein hai.",
+                bullets: [
+                    "Definite optimism: better future banana",
+                    "Indefinite optimism: hope karna lekin plan nahi banana",
+                    "Planning se aap future shape kar sakte ho",
+                    "Successful startups definite future banate hain"
+                ],
+                example: {
+                    title: "Real-life Example",
+                    text: "Elon Musk ne definite plan banaya: PayPal, Tesla, SpaceX - sab planned steps the."
+                },
+                icon: "fas fa-chess-board",
+                color: "#7cb9e8"
+            },
+            {
+                id: 5,
+                title: "5. Secrets of Success",
+                subtitle: "Duniya mein abhi bhi secrets hain",
+                description: "Log sochte hain ki sab secrets discover ho chuke hain, lekin aisa nahi hai. Abhi bhi bahut secrets hain jo discover kiye ja sakte hain.",
+                bullets: [
+                    "Har field mein undiscovered secrets hain",
+                    "Secret ko find karo aur uspar kaam karo",
+                    "Jo cheez sabko pata hai, uska koi value nahi",
+                    "Secret = gap between what everyone thinks and what's actually true"
+                ],
+                example: {
+                    title: "Real-life Example",
+                    text: "Airbnb ne secret discover kiya: log apne ghar rent par dena chahte hain. Pehle kisi ne seriously ispar kaam nahi kiya."
+                },
+                icon: "fas fa-user-secret",
+                color: "#90ee90"
+            },
+            {
+                id: 6,
+                title: "6. Foundation Matters",
+                subtitle: "Shuruaat strong rakho",
+                description: "Startup ki foundation strong honi chahiye. Co-founders, ownership, control - yeh sab shuru se sahi hona chahiye.",
+                bullets: [
+                    "Co-founders achhe se choose karo",
+                    "Ownership structure clear rakho",
+                    "Early employees key hote hain",
+                    "Board of directors ko carefully select karo"
+                ],
+                example: {
+                    title: "Real-life Example",
+                    text: "Apple ki strong foundation thi - Steve Jobs, Steve Wozniak, aur Mike Markkula ka perfect combination."
+                },
+                icon: "fas fa-layer-group",
+                color: "#ffd700"
+            },
+            {
+                id: 7,
+                title: "7. Distribution Matters",
+                subtitle: "Product bana lo, customers khud nahi aayenge",
+                description: "Sirf achha product banana kaafi nahi, use customers tak kaise pahunchana hai yeh bhi equally important hai.",
+                bullets: [
+                    "Sales and marketing equally important",
+                    "Virality ya network effects create karo",
+                    "Complex sales process for complex products",
+                    "Distribution strategy product se alag hai"
+                ],
+                example: {
+                    title: "Real-life Example",
+                    text: "Slack ne bottom-up approach use kiya - individual employees use karte the, phir pure company mein spread ho gaya."
+                },
+                icon: "fas fa-share-alt",
+                color: "#ff6f61"
+            },
+            {
+                id: 8,
+                title: "8. Man vs Machine",
+                subtitle: "Technology ko complement ki tarah use karo",
+                description: "AI aur automation se darna nahi, unko complement ki tarah use karna seekho. Human+Machine combination sabse powerful hai.",
+                bullets: [
+                    "Technology should complement humans",
+                    "Humans ko replace karne ki bajaye enhance karo",
+                    "Creative tasks abhi bhi humans better hain",
+                    "Data analysis machines better karte hain"
+                ],
+                example: {
+                    title: "Real-life Example",
+                    text: "Doctors + AI diagnostic tools = better healthcare. AI helps doctors make more accurate diagnoses."
+                },
+                icon: "fas fa-robot",
+                color: "#00f7ff"
+            },
+            {
+                id: 9,
+                title: "9. Last Mover Advantage",
+                subtitle: "Akhiri mein aane wala jeet ta hai",
+                description: "Pehle mover advantage overrated hai. Last mover advantage asal mein matter karta hai - jo aakhiri mein market mein dominate karta hai.",
+                bullets: [
+                    "First mover hone ka fayda limited hota hai",
+                    "Last mover hone ka fayda zyada hota hai",
+                    "Market mature hone ke baad aana bhi strategy hai",
+                    "Timing matter karta hai"
+                ],
+                example: {
+                    title: "Real-life Example",
+                    text: "Google search engine market mein last mover tha (Altavista, Yahoo ke baad) lekin superior technology ke saath aaya."
+                },
+                icon: "fas fa-flag-checkered",
+                color: "#7cb9e8"
+            },
+            {
+                id: 10,
+                title: "10. 7 Questions for Startup",
+                subtitle: "Har startup ko in 7 sawalon ka jawab dena chahiye",
+                description: "Peter Thiel har startup se 7 important questions poochte hain. Agar inke satisfactory jawab nahi hain, toh startup survive nahi karega.",
+                bullets: [
+                    "Engineering: Can you create breakthrough technology?",
+                    "Timing: Is now the right time to start?",
+                    "Monopoly: Are you starting with a big share of a small market?",
+                    "People: Do you have the right team?",
+                    "Distribution: Do you have a way to reach customers?"
+                ],
+                example: {
+                    title: "Real-life Example",
+                    text: "Tesla ne in 7 questions ka jawab diya: Innovative EV technology, right timing (oil crisis), luxury car niche se start, strong team."
+                },
+                icon: "fas fa-question-circle",
+                color: "#90ee90"
+            }
+        ];
+
+        // Function to generate cards
+        function generateCards() {
+            const container = document.getElementById('cards-container');
+            
+            lessonsData.forEach(lesson => {
+                const cardCol = document.createElement('div');
+                cardCol.className = 'col-lg-6 col-xl-4 card-container';
+                
+                // Create bullet points HTML
+                let bulletsHTML = '';
+                lesson.bullets.forEach(bullet => {
+                    bulletsHTML += `<li>${bullet}</li>`;
+                });
+                
+                cardCol.innerHTML = `
+                    <div class="lesson-card">
+                        <div class="card-header">
+                            <h3 class="card-title"><i class="${lesson.icon}" style="color: ${lesson.color}"></i> ${lesson.title}</h3>
+                            <p class="card-subtitle">${lesson.subtitle}</p>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">${lesson.description}</p>
+                            <ul class="card-list">
+                                ${bulletsHTML}
+                            </ul>
+                            <div class="card-example">
+                                <p class="example-title"><i class="fas fa-lightbulb"></i> ${lesson.example.title}</p>
+                                <p class="example-text">${lesson.example.text}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(cardCol);
+            });
+        }
+
+        // Function to check if element is in viewport for scroll animation
+        function checkVisibility() {
+            const cards = document.querySelectorAll('.card-container');
+            
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const isVisible = (
+                    rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.85 &&
+                    rect.bottom >= 0
+                );
+                
+                if (isVisible) {
+                    card.classList.add('visible');
+                }
+            });
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Generate cards
+            generateCards();
+            
+            // Initial visibility check
+            setTimeout(checkVisibility, 100);
+            
+            // Check visibility on scroll
+            window.addEventListener('scroll', checkVisibility);
+            
+            // Add smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>48 Laws of Power – Psychology of Influence</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="shortcut icon" href="images.jpg" type="image/x-icon">
+    <style>
+        :root {
+            --primary-dark: #0a0a0f;
+            --secondary-dark: #11111f;
+            --accent-color: #6a11cb;
+            --accent-glow: #8a2be2;
+            --neon-blue: #00d4ff;
+            --neon-purple: #9d4edd;
+            --text-light: #f0f0f0;
+            --text-muted: #b0b0c0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(106, 17, 203, 0.15) 0%, transparent 70%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        .main-title {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(106, 17, 203, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .down-arrow {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            color: var(--neon-purple);
+            animation: bounce 2s infinite;
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);}
+            40% {transform: translateY(-20px) translateX(-50%);}
+            60% {transform: translateY(-10px) translateX(-50%);}
+        }
+
+        /* Cards Grid */
+        .cards-section {
+            background-color: var(--primary-dark);
+            padding: 5rem 2rem;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            font-size: 2.8rem;
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--neon-purple), transparent);
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Card Design */
+        .law-card {
+            background: rgba(20, 20, 35, 0.85);
+            border-radius: 16px;
+            padding: 1.8rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(106, 17, 203, 0.3);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .law-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .law-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.1), rgba(0, 212, 255, 0.05));
+            z-index: -1;
+        }
+
+        .law-card:hover {
+            transform: scale(1.05);
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 30px rgba(157, 78, 221, 0.6);
+        }
+
+        .law-number {
+            font-size: 0.9rem;
+            color: var(--neon-blue);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .law-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+
+        .punchline {
+            font-style: italic;
+            color: var(--neon-purple);
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+            padding-left: 1rem;
+            border-left: 3px solid var(--neon-purple);
+            font-size: 1.1rem;
+        }
+
+        .law-explanation {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--secondary-dark);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(106, 17, 203, 0.3);
+            margin-top: 4rem;
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .cards-container {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .law-card {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .main-title {
+                font-size: 2.2rem;
+            }
+            
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-section {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="main-title">48 Laws of Power</h1>
+            <h2 class="subtitle">Psychology of Influence – A Hinglish Interpretation</h2>
+            <p style="color: var(--text-muted); max-width: 700px; margin: 0 auto; font-size: 1.1rem;">
+                Explore Robert Greene's timeless principles of power and influence, explained in contemporary Hinglish and Urdu for today's context.
+            </p>
+        </div>
+        <div class="down-arrow" onclick="scrollToCards()">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Cards Grid Section -->
+    <section class="cards-section">
+        <h2 class="section-title">The 48 Laws Explained</h2>
+        <div class="cards-container" id="cardsContainer">
+            <!-- Cards will be generated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">
+                © 2026 48 Laws of Power – Psychology of Influence | Based on Robert Greene's work | Hinglish Interpretations for Educational Purposes
+            </p>
+            <p class="footer-text mt-2">
+                This website is a conceptual interpretation and not affiliated with the original author. Made by ShaniCodes-star
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Data array containing all 48 laws with Hinglish/Urdu translations
+        const lawsData = [
+            {
+                number: 1,
+                title: "Apne ustaad se kabhi aage na niklo",
+                punchline: "Hamesha apne seniors se thoda kam appear karo.",
+                explanation: "Apne ustaad ya boss ko hamesha feel karaye ki woh superior hai. Agar aap unse zyada talented ho, toh bhi unhe dikhaye ki aap unse seekh rahe ho. Ye unki ego ko satisfy karega aur woh aapko support karenge."
+            },
+            {
+                number: 2,
+                title: "Dosto par bharosa mat karo, dushmano ko kaam par lagao",
+                punchline: "Dushman se zyada khatarnaafriend hota hai.",
+                explanation: "Dost kabhi bhi jealousy ki wajah se aapka nuksan kar sakte hain. Dushman ko apne control mein rakh kar, aap unki energy ko apne kaam mein laga sakte hain. Always keep your friends close, but enemies closer."
+            },
+            {
+                number: 3,
+                title: "Apne intentions ko chhupao",
+                punchline: "Kabhi batao mat kya soch rahe ho.",
+                explanation: "Jab tak aapka plan pura ready na ho, kisi ko bhi apne intentions ke baare mein mat batao. Log aapke plans ko spoil kar sakte hain ya phir aapko rokne ki koshish karenge. Silent rahe, successful rahe."
+            },
+            {
+                number: 4,
+                title: "Har waqt bolna kam, sunna zyada",
+                punchline: "Jo zyada bolta hai, woh apni weakness dikha deta hai.",
+                explanation: "Information power hoti hai. Jab aap zyada bolte hain, toh aap apni knowledge aur plans reveal kar dete hain. Kam bolne se log aapko serious lenge aur aap unki information le sakte hain without giving away your own."
+            },
+            {
+                number: 5,
+                title: "Apni reputation ki hifazat karo",
+                punchline: "Naam bigadne mein pal bhar, banana mein sadiyan lagti hain.",
+                explanation: "Aapki reputation aapki sabse badi property hai. Iski hifazat ke liye kuch bhi karo. Ek baar reputation kharab hui, toh wapas banana mushkil hai. Hamesha apne words aur actions par control rakho."
+            },
+            {
+                number: 6,
+                title: "Har kisi ka dhyan attract karo",
+                punchline: "Visible bano tabhi log aapko notice karenge.",
+                explanation: "Background mein reh kar kuch nahi milta. Aapko center of attention banna hoga. Aisi qualities develop karo jo aapko standout kare. Jab log aapko notice karenge, tabhi opportunities aapke paas ayengi."
+            },
+            {
+                number: 7,
+                title: "Dusron ko kaam karne do, lekin credit aap le lo",
+                punchline: "Kaam dusre karen, shohrat aap lein.",
+                explanation: "Hamesha aise kaam karo jismein aapko maximum credit mile. Dusron ki mehnat ko apne favor mein use karo. Yeh aapko smart aur capable dikhayega bina zyada mehnat kiye."
+            },
+            {
+                number: 8,
+                title: "Dusron ko aane do, aap khinche",
+                punchline: "Jab aap kisi ko force karte hain, woh resist karta hai.",
+                explanation: "Direct force se kaam nahi chalta. Logon ko aise manipulate karo ki woh khud woh kaam karen jo aap chahte hain. Unhe lage ki idea unka hai, lekin asal mein woh aapka plan follow kar rahe hain."
+            },
+            {
+                number: 9,
+                title: "Actions se jitna, arguments se nahi",
+                punchline: "Baatein karna band karo, kaam dikhao.",
+                explanation: "Behasi se kuch prove nahi hota. Agar aapko kuch prove karna hai, toh action se dikhao. Results sab kuch bolte hain. Arguments se sirf energy waste hoti hai aur aap weak dikhte hain."
+            },
+            {
+                number: 10,
+                title: "Infection se bach kar raho",
+                punchline: "Gande log aapko bhi ganda bana denge.",
+                explanation: "Aise logon se door raho jo negative, lazy ya problematic hain. Woh aapko bhi apne level par le aayenge. Always surround yourself with people who are better than you, who push you to improve."
+            },
+            {
+                number: 11,
+                title: "Logo ko aap par depend karna sikhao",
+                punchline: "Jitna zyada log aap par depend karenge, utna zyada power aapka hoga.",
+                explanation: "Apne skills aur knowledge aise banao ki log aapke bina kaam na kar saken. Jab aap indispensable ho jaoge, tab aapki value automatically badh jayegi aur log aapki terms par kaam karenge."
+            },
+            {
+                number: 12,
+                title: "Ek time par ek hi aadmi ko target karo",
+                punchline: "Multiple enemies banane se behtar hai ek ko khatam karo.",
+                explanation: "Kabhi bhi ek se zyada dushman mat banao. Agar multiple enemies hain, toh unhe ek karke handle karo. Pehle sabse dangerous enemy ko target karo, usse deal karo, phir agle par jao."
+            },
+            {
+                number: 13,
+                title: "Logo ko help karo lekin unhe apna mat banao",
+                punchline: "Help karo lekin emotionally attach mat ho jao.",
+                explanation: "Jab aap kisi ki help karte hain, toh unhe apna obligation feel karao lekin khud unse emotionally attached mat ho jao. Emotional attachment aapko weak bana sakta hai aur aapka decision-making affect kar sakta hai."
+            },
+            {
+                number: 14,
+                title: "Dost ki tarah jao, spy ki tarah kanoon jaano",
+                punchline: "Dosti dikhao, lekin asal mein information collect karo.",
+                explanation: "Dushman ke camp mein jao lekin as a friend. Unki information, weaknesses aur plans samjho. Jab aapko sab pata chal jaye, tab aap unhe easily defeat kar sakte hain."
+            },
+            {
+                number: 15,
+                title: "Dushman ko poori tarah crush karo",
+                punchline: "Aadha maroge toh woh wapas aayega.",
+                explanation: "Jab aap kisi enemy ko defeat karte hain, toh use poori tarah finish karo. Agar aap use partially hurt karte hain, toh woh recover karke wapas aayega aur aapko nuksan pahunchayega. Crush them completely."
+            },
+            {
+                number: 16,
+                title: "Kabhi kabhi gayab ho jao",
+                punchline: "Tumhari value tab badhti hai jab tum rare ho.",
+                explanation: "Jab tum hamesha available hote ho, log tumhein lightly lete hain. Kabhi kabhi distance create karna logon ko tumhari importance yaad dilata hai. Scarcity se respect aur power dono badhti hai."
+            },
+            {
+                number: 17,
+                title: "Unpredictable bano",
+                punchline: "Predictable logon ko koi seriously nahi leta.",
+                explanation: "Agar log aapke next move ka prediction kar sakte hain, toh aap easily manipulated ho sakte hain. Hamesha thoda unpredictable raho. Isse log aap se dareng aur aapko seriously lenge."
+            },
+            {
+                number: 18,
+                title: "Fortress mat banao, isolation dangerous hai",
+                punchline: "Alone rehna aapko weak bana deta hai.",
+                explanation: "Duniya se alag reh kar aap khud ko vulnerable bana lete hain. Information aur support ke liye logon se connected raho. Isolation mein aapki reality distorted ho sakti hai aur aap wrong decisions le sakte hain."
+            },
+            {
+                number: 19,
+                title: "Jise control karna hai, use offend mat karo",
+                punchline: "Jisse handle karna hai use naraz mat karo.",
+                explanation: "Agar aap kisi ko control karna chahte hain, toh pehle unhe offend mat karo. Unki ego ko satisfy karo, unhe important feel karaye. Jab woh aapke favor mein ho jaaye, tab aap unhe easily manipulate kar sakte hain."
+            },
+            {
+                number: 20,
+                title: "Commit mat karo, neutral raho",
+                punchline: "Commitment aapki freedom ko limit karti hai.",
+                explanation: "Jab aap kisi group ya ideology se commit ho jaate hain, toh aapki options kam ho jaati hain. Neutral rah kar aap flexibility maintain kar sakte hain aur situation ke hisaab se apna side change kar sakte hain."
+            },
+            {
+                number: 21,
+                title: "Dum hai toh dikhao",
+                punchline: "Agar aap smart ho, toh logon ko feel karao.",
+                explanation: "Sirf talent hona kaafi nahi hai, aapko usse dikhana bhi aana chahiye. Logo ko aapki capabilities ka pata hona chahiye. Aise opportunities dhoondo jahan aap apni skills display kar sako."
+            },
+            {
+                number: 22,
+                title: "Jab tak weak ho, surrender karo",
+                punchline: "Jab tak power nahi hai, tab tak patience rakho.",
+                explanation: "Agar aap currently weak position mein hain, toh directly fight mat karo. Surrender karo, time gain karo, apni strength build karo. Jab aap ready ho jaoge, tab strike karo."
+            },
+            {
+                number: 23,
+                title: "Apni energy focus karo",
+                punchline: "Ek cheez mein master bano, sab mein average mat raho.",
+                explanation: "Multiple goals par focus karna aapki energy ko divide karta hai. Ek specific field choose karo aur usmein expert bano. Focus se aap zyada effective banoge aur log aapko seriously lenge."
+            },
+            {
+                number: 24,
+                title: "Perfect courtier bano",
+                punchline: "Rules follow karo lekin unhe manipulate karna seekho.",
+                explanation: "System ke andar reh kar hi aap use beat kar sakte hain. Rules seekho, unhe follow karo lekin aise ki aapko maximum benefit ho. Perfect courtier woh hota hai jo system mein reh kar bhi apna agenda achieve kar leta hai."
+            },
+            {
+                number: 25,
+                title: "Apna image recreate karo",
+                punchline: "Khud ko re-invent karne ki himmat rakho.",
+                explanation: "Zindagi mein ek baar image banane se kaam nahi chalta. Changing circumstances ke hisaab se apne aap ko reinvent karna aana chahiye. Aapki flexibility aapki survival ka sabse bada factor hai."
+            },
+            {
+                number: 26,
+                title: "Apne haath gande mat karo",
+                punchline: "Kaam karao lekin khud directly involved mat ho.",
+                explanation: "Gande kaam ke liye hamesha kisi aur ko use karo. Aapka image clean rahega aur aap deniability maintain kar sakoge. Powerful log hamesha middlemen use karte hain for dirty work."
+            },
+            {
+                number: 27,
+                title: "Logo ki faith ka fayda uthao",
+                punchline: "Logon ke beliefs ko apne favor mein use karo.",
+                explanation: "Log emotions se decisions lete hain, logic se nahi. Unke beliefs, traditions aur faith ko samjho aur unhe apne goals achieve karne ke liye use karo. Aapke ideas ko unki beliefs ke through present karo."
+            },
+            {
+                number: 28,
+                title: "Action mein daring raho, planning mein careful",
+                punchline: "Plan karte waqt cautious, execute karte waqt bold.",
+                explanation: "Planning stage mein har possibility socho, har risk analyze karo. Lekin execution ke time par bold aur decisive bano. Half-hearted actions mostly fail hote hain."
+            },
+            {
+                number: 29,
+                title: "Plan aise banao ki koi raasta na bache",
+                punchline: "Plan A, B, C sab ready rakho.",
+                explanation: "Kabhi bhi ek plan par depend mat raho. Hamesha multiple backup plans rakho. Agar kuch unexpected ho jaye, toh aap immediately next plan par shift ho sako. Isse aap hamesha in control rahoge."
+            },
+            {
+                number: 30,
+                title: "Apne achievements ko common dikhao",
+                punchline: "Apni success ko normal banao taaki log jealous na ho.",
+                explanation: "Agar aap apni achievements ko bada dikhayenge, toh log jealous honge aur aapka nuksan karenge. Apne success ko humble tareeke se present karo. Isse log aapki taraf attract honge, not repelled."
+            },
+            {
+                number: 31,
+                title: "Options control karo, choices mat do",
+                punchline: "Jis options mein choice hai, uska control aapke paas hai.",
+                explanation: "Power woh hai jo choices control karta hai. Agar aap kisi ko choices de rahe ho, toh aap un options ko control karo. Aise options rakho jo aapke favor mein ho. Choice ka illusion do, control aapke paas rahe."
+            },
+            {
+                number: 32,
+                title: "Logo ki fantasies ko play karo",
+                punchline: "Logon ke dreams ko apna weapon banao.",
+                explanation: "Har kisi ke andar koi na koi fantasy hoti hai. Unhe pata karo aur apne goals achieve karne ke liye use karo. Unhe woh dikhao jo woh dekhna chahte hain. Unki desires aapki strongest tool hain."
+            },
+            {
+                number: 33,
+                title: "Dusron ki weakness dhoondo",
+                punchline: "Har kisi ki koi na koi weakness hoti hai.",
+                explanation: "Jiske paas power hai, uski weakness dhoondne mein time lagao. Weakness milne par aap use easily control kar sakte hain. Yeh weakness emotional, financial ya kuch aur bhi ho sakti hai."
+            },
+            {
+                number: 34,
+                title: "Royal bano, apne aap ko special treat karo",
+                punchline: "Jaisa behave karoge, waisa hi treat milega.",
+                explanation: "Agar aap khud ko special samjhte hain, toh log bhi aisa hi samjhenge. Apne manners, dressing aur attitude mein class dikhao. Royalty ka behavior respect attract karta hai."
+            },
+            {
+                number: 35,
+                title: "Time ki art seekho",
+                punchline: "Sahi time ka intezaar karna sabse bari skill hai.",
+                explanation: "Jaldi karna mostly mistakes ki wajah hota hai. Sahi timing ka intezaar karo. Patience rakho aur jab perfect moment aaye, tab strike karo. Timing everything hai."
+            },
+            {
+                number: 36,
+                title: "Jo ignore kare use ignore karo",
+                punchline: "Jo aapki value nahi samjhta, uski value mat samjho.",
+                explanation: "Agar koi aapko ignore karta hai ya aapki importance nahi samajhta, toh aap bhi usse ignore karo. React karna aapki weakness dikhata hai. Disdain dikhao, attention nahi."
+            },
+            {
+                number: 37,
+                title: "Dramatic kar dikhao",
+                punchline: "Spectacular creations logon ko impress karti hain.",
+                explanation: "Common cheezein log bhool jaate hain. Aisi cheezein karo jo dramatic ho, jo logon ko shock de. Unhe yaad rahegi. Spectacular success ya failure dono attention attract karte hain."
+            },
+            {
+                number: 38,
+                title: "Socho jaise tum chaho, behave mat karo",
+                punchline: "Andar se kuch, bahar se kuch.",
+                explanation: "Apne asal thoughts ko kabhi bhi publicly express mat karo. Socho kuch aur, behave kuch aur. Isse log aapko predict nahi kar sakte aur aap easily manipulate kar sakte hain."
+            },
+            {
+                number: 39,
+                title: "Paani ko disturb karo taaki machli pakde",
+                punchline: "Chaos create karo, opportunity dhoondo.",
+                explanation: "Jab sab kuch stable hota hai, tab naye opportunities kam milti hain. Chaos create karo, stability ko disturb karo. Ismein se naye opportunities niklenge jise aap use kar sakte hain."
+            },
+            {
+                number: 40,
+                title: "Free ki cheez ko disrespect mat karo",
+                punchline: "Jo free mein milta hai uska value kam hota hai.",
+                explanation: "Jo cheez free mein milti hai, log uski value nahi samajhte. Apne services ya products ko free mat do. Unki value maintain karne ke liye price tag hona zaroori hai."
+            },
+            {
+                number: 41,
+                title: "Ustaad ko follow karo nahi to avoid karo",
+                punchline: "Great teacher se seekho ya phir unse door raho.",
+                explanation: "Agar aap kisi great person se nahi seekh sakte, toh unse door raho. Unke shadow mein rehna aapki growth ko rok sakta hai. Either learn from them completely or avoid them to find your own path."
+            },
+            {
+                number: 42,
+                title: "Messenger ko maar do",
+                punchline: "Bad news wale ko target karo, not the message.",
+                explanation: "Log messenger se nafrat karte hain, message se nahi. Agar koi aapko bad news suna raha hai, toh us par gussa nikalo. Isse log aapse sympathy karenge aur actual problem par focus hatega."
+            },
+            {
+                number: 43,
+                title: "Logo ke dilon aur dimaag par kabza karo",
+                punchline: "Emotions se jitna kaam, logic se nahi.",
+                explanation: "Logic se log agree karte hain, emotions se woh act karte hain. Logo ke emotions ko target karo. Unhe emotionally invest karaye, unki passions ko trigger karo. Emotional connection sabse strong hota hai."
+            },
+            {
+                number: 44,
+                title: "Mirror ko disarm karo",
+                punchline: "Jo aapki strategy copy kare, usse confuse karo.",
+                explanation: "Agar koi aapki strategies copy kar raha hai, toh aise actions lo jo unpredictable ho. Apne behavior ko change karo, contradictory signals do. Isse woh confuse ho jayega aur copy karna band kar dega."
+            },
+            {
+                number: 45,
+                title: "Change ko promote karo, lekin suddenly mat karo",
+                punchline: "Reforms dheere dheere lao, achanak nahi.",
+                explanation: "Log change se darte hain. Agar aap suddenly bade changes laoge, toh resistance milega. Changes ko slowly introduce karo, step by step. Isse log adapt kar lenge aur aapka opposition kam hoga."
+            },
+            {
+                number: 46,
+                title: "Perfect dikhne ki koshish mat karo",
+                punchline: "Flaws dikhao taaki log aapko relate kar saken.",
+                explanation: "Perfect logon se log darte hain, unse connect nahi karte. Apne small flaws dikhao, taaki log aapko human samjhe. Isse woh aap se relate kar payenge aur aapki taraf attract honge."
+            },
+            {
+                number: 47,
+                title: "Limit se aage mat jao",
+                punchline: "Victory par bhi limit mein raho, overconfident mat ho.",
+                explanation: "Jab aap jeet rahe ho, tab bhi apne limits mein raho. Overreach mat karo. Zyada ambitious goals aapko fail kara sakte hain. Perfect victory woh hai jahan aap apne limits ko jaante ho."
+            },
+            {
+                number: 48,
+                title: "Formless bano",
+                punchline: "Shape lena aapko predictable bana deta hai.",
+                explanation: "Be like water - formless, adaptable. Aapki strategies aur approaches flexible honi chahiye. Rigid plans mostly fail hote hain. Adaptability aapki sabse badi strength hai."
+            }
+        ];
+
+        // Function to generate cards from data
+        function generateCards() {
+            const container = document.getElementById('cardsContainer');
+            
+            lawsData.forEach((law, index) => {
+                const card = document.createElement('div');
+                card.className = 'law-card';
+                card.style.animationDelay = `${index * 0.05}s`;
+                
+                card.innerHTML = `
+                    <div class="law-number">Law ${law.number}</div>
+                    <h3 class="law-title">${law.title}</h3>
+                    <div class="punchline">"${law.punchline}"</div>
+                    <p class="law-explanation">${law.explanation}</p>
+                `;
+                
+                container.appendChild(card);
+            });
+            
+            // Initialize scroll animations after cards are created
+            initScrollAnimations();
+        }
+
+        // Function to handle scroll animations
+        function initScrollAnimations() {
+            const cards = document.querySelectorAll('.law-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+        }
+
+        // Function to scroll to cards section
+        function scrollToCards() {
+            const cardsSection = document.querySelector('.cards-section');
+            cardsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Function to add hover effects
+        function addHoverEffects() {
+            const cards = document.querySelectorAll('.law-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.zIndex = '10';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.zIndex = '1';
+                });
+            });
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            generateCards();
+            addHoverEffects();
+            
+            // Add some dynamic background effects
+            const hero = document.querySelector('.hero-section');
+            document.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth) * 100;
+                const y = (e.clientY / window.innerHeight) * 100;
+                
+                hero.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(106, 17, 203, 0.15) 0%, transparent 70%), linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%)`;
+            });
+        });
+
+        // Add responsive behavior on window resize
+        window.addEventListener('resize', function() {
+            const cardsContainer = document.getElementById('cardsContainer');
+            const cards = document.querySelectorAll('.law-card');
+            
+            // Reset animations on resize
+            cards.forEach(card => {
+                card.classList.remove('visible');
+            });
+            
+            // Re-initialize animations after a short delay
+            setTimeout(() => {
+                initScrollAnimations();
+            }, 100);
+        });
+    </script>
+</body>
+</html>

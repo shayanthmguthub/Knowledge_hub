@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KnowledgeHub | Psychology, Finance & Self-Improvement Books</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-brain"></i>
+                <span class="brand-text">Knowledge</span>Hub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#books">Books</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="booksDropdown" role="button" data-bs-toggle="dropdown">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#category-psychology">Psychology</a></li>
+                            <li><a class="dropdown-item" href="#category-finance">Finance</a></li>
+                            <li><a class="dropdown-item" href="#category-selfhelp">Self-Help</a></li>
+                            <li><a class="dropdown-item" href="#category-business">Business</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                </ul>
+                <button class="btn btn-outline-neon ms-3" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-7">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Master Life's Greatest Books</h1>
+                        <h2 class="hero-subtitle">Psychology, Finance & Self-Improvement Wisdom</h2>
+                        <p class="hero-description">
+                            Discover complete book summaries from the world's most influential books. 
+                            Read full analyses, key lessons, and practical applications explained in simple language.
+                        </p>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <div class="stat-number" data-count="6">0</div>
+                                <div class="stat-label">Complete Books</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" data-count="100">0</div>
+                                <div class="stat-label">Detailed Lessons</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" data-count="1000">0</div>
+                                <div class="stat-label">Practical Insights</div>
+                            </div>
+                        </div>
+                        <div class="hero-actions">
+                            <a href="#books" class="btn btn-primary btn-glow">
+                                <i class="fas fa-book-open me-2"></i>Explore Books
+                            </a>
+                            <a href="#about" class="btn btn-outline">
+                                <i class="fas fa-info-circle me-2"></i>Learn More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="hero-visual">
+                        <div class="floating-element" style="top: 20%; left: 10%;">
+                            <i class="fas fa-brain"></i>
+                            <span>Psychology</span>
+                        </div>
+                        <div class="floating-element" style="top: 40%; right: 15%;">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Finance</span>
+                        </div>
+                        <div class="floating-element" style="bottom: 20%; left: 20%;">
+                            <i class="fas fa-fire"></i>
+                            <span>Discipline</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator" onclick="scrollToSection('books')">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Featured Books Section -->
+    <section id="books" class="books-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Complete Book Collection</h2>
+                <p class="section-subtitle">
+                    Read full book summaries with detailed chapters, lessons, and practical applications
+                </p>
+            </div>
+            
+            <div class="row g-4" id="booksGrid">
+                <!-- Book 1: How to Analyze People -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="book-card fade-in" style="animation-delay: 0.1s;">
+                        <div class="book-header">
+                            <div class="book-icon" style="background: var(--accent-purple);">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3 class="book-title">How to Analyze People</h3>
+                            <p class="book-author">By Daniel Spade</p>
+                            <span class="book-category">Psychology</span>
+                        </div>
+                        <div class="book-body">
+                            <p class="book-description">
+                                Master the art of reading people through body language, microexpressions, 
+                                and psychological patterns. Learn to decode human behavior accurately.
+                            </p>
+                            <div class="book-stats">
+                                <span><i class="fas fa-list-ol me-1"></i>10 Key Insights</span>
+                                <span><i class="fas fa-clock me-1"></i>30 min read</span>
+                            </div>
+                            <div class="book-actions">
+                                <a href="analyze-people.html" class="btn btn-primary">
+                                    <i class="fas fa-book-reader me-1"></i>Read Full Summary
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book 2: Psychology of Money -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="book-card fade-in" style="animation-delay: 0.2s;">
+                        <div class="book-header">
+                            <div class="book-icon" style="background: var(--accent-blue);">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3 class="book-title">Psychology of Money</h3>
+                            <p class="book-author">By Morgan Housel</p>
+                            <span class="book-category">Finance</span>
+                        </div>
+                        <div class="book-body">
+                            <p class="book-description">
+                                Understand how psychology affects financial decisions. Learn timeless lessons 
+                                about wealth, greed, and happiness.
+                            </p>
+                            <div class="book-stats">
+                                <span><i class="fas fa-list-ol me-1"></i>15 Key Lessons</span>
+                                <span><i class="fas fa-clock me-1"></i>45 min read</span>
+                            </div>
+                            <div class="book-actions">
+                                <a href="psychology-money.html" class="btn btn-primary">
+                                    <i class="fas fa-book-reader me-1"></i>Read Full Summary
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book 3: Rich Dad Poor Dad -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="book-card fade-in" style="animation-delay: 0.3s;">
+                        <div class="book-header">
+                            <div class="book-icon" style="background: var(--accent-orange);">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <h3 class="book-title">Rich Dad Poor Dad</h3>
+                            <p class="book-author">By Robert Kiyosaki</p>
+                            <span class="book-category">Finance</span>
+                        </div>
+                        <div class="book-body">
+                            <p class="book-description">
+                                Learn the difference between assets and liabilities. Master financial literacy 
+                                and build wealth through smart investments.
+                            </p>
+                            <div class="book-stats">
+                                <span><i class="fas fa-list-ol me-1"></i>10 Principles</span>
+                                <span><i class="fas fa-clock me-1"></i>40 min read</span>
+                            </div>
+                            <div class="book-actions">
+                                <a href="rich-dad-poor-dad.html" class="btn btn-primary">
+                                    <i class="fas fa-book-reader me-1"></i>Read Full Summary
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book 4: 48 Laws of Power -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="book-card fade-in" style="animation-delay: 0.4s;">
+                        <div class="book-header">
+                            <div class="book-icon" style="background: var(--accent-pink);">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <h3 class="book-title">48 Laws of Power</h3>
+                            <p class="book-author">By Robert Greene</p>
+                            <span class="book-category">Psychology</span>
+                        </div>
+                        <div class="book-body">
+                            <p class="book-description">
+                                Master the art of power and influence. Learn historical strategies for gaining, 
+                                maintaining, and defending power.
+                            </p>
+                            <div class="book-stats">
+                                <span><i class="fas fa-list-ol me-1"></i>48 Laws</span>
+                                <span><i class="fas fa-clock me-1"></i>60 min read</span>
+                            </div>
+                            <div class="book-actions">
+                                <a href="48-laws-power.html" class="btn btn-primary">
+                                    <i class="fas fa-book-reader me-1"></i>Read Full Summary
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book 5: Power of Discipline -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="book-card fade-in" style="animation-delay: 0.5s;">
+                        <div class="book-header">
+                            <div class="book-icon" style="background: var(--accent-yellow);">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <h3 class="book-title">Power of Discipline</h3>
+                            <p class="book-author">By Daniel Walter</p>
+                            <span class="book-category">Self-Help</span>
+                        </div>
+                        <div class="book-body">
+                            <p class="book-description">
+                                Build unbreakable habits and master self-control. Learn systems for achieving 
+                                long-term success through discipline.
+                            </p>
+                            <div class="book-stats">
+                                <span><i class="fas fa-list-ol me-1"></i>10 Lessons</span>
+                                <span><i class="fas fa-clock me-1"></i>35 min read</span>
+                            </div>
+                            <div class="book-actions">
+                                <a href="power-discipline.html" class="btn btn-primary">
+                                    <i class="fas fa-book-reader me-1"></i>Read Full Summary
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book 6: Zero to One -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="book-card fade-in" style="animation-delay: 0.6s;">
+                        <div class="book-header">
+                            <div class="book-icon" style="background: var(--accent-cyan);">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <h3 class="book-title">Zero to One</h3>
+                            <p class="book-author">By Peter Thiel</p>
+                            <span class="book-category">Business</span>
+                        </div>
+                        <div class="book-body">
+                            <p class="book-description">
+                                Learn how to build monopolies through innovation. Master startup strategy 
+                                and create something entirely new.
+                            </p>
+                            <div class="book-stats">
+                                <span><i class="fas fa-list-ol me-1"></i>10 Insights</span>
+                                <span><i class="fas fa-clock me-1"></i>50 min read</span>
+                            </div>
+                            <div class="book-actions">
+                                <a href="zero-to-one.html" class="btn btn-primary">
+                                    <i class="fas fa-book-reader me-1"></i>Read Full Summary
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="categories-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Explore by Category</h2>
+                <p class="section-subtitle">
+                    Dive into specific areas of knowledge that interest you most
+                </p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="category-card" id="category-psychology">
+                        <div class="category-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Psychology</h3>
+                        <p>Understand human behavior, analyze people, and master social dynamics</p>
+                        <div class="category-books">
+                            <a href="analyze-people.html" class="badge">How to Analyze People</a>
+                            <a href="48-laws-power.html" class="badge">48 Laws of Power</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="category-card" id="category-finance">
+                        <div class="category-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <h3>Finance & Wealth</h3>
+                        <p>Build wealth, understand money psychology, and achieve financial freedom</p>
+                        <div class="category-books">
+                            <a href="rich-dad-poor-dad.html" class="badge">Rich Dad Poor Dad</a>
+                            <a href="psychology-money.html" class="badge">Psychology of Money</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="category-card" id="category-selfhelp">
+                        <div class="category-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <h3>Self-Help</h3>
+                        <p>Build discipline, form habits, and unlock your personal potential</p>
+                        <div class="category-books">
+                            <a href="power-discipline.html" class="badge">Power of Discipline</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="category-card" id="category-business">
+                        <div class="category-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3>Business & Innovation</h3>
+                        <p>Learn startup secrets, innovation, and business strategy</p>
+                        <div class="category-books">
+                            <a href="zero-to-one.html" class="badge">Zero to One</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="about-content">
+                        <h2 class="section-title">About KnowledgeHub</h2>
+                        <p class="about-text">
+                            Welcome to KnowledgeHub - your comprehensive library of book summaries from 
+                            the world's most influential books on psychology, finance, and self-improvement.
+                        </p>
+                        <p class="about-text">
+                            Unlike other summary sites, we provide complete book analyses with all chapters, 
+                            key lessons, and practical applications. Each summary is carefully crafted to 
+                            retain the core wisdom while making it easy to understand and implement.
+                        </p>
+                        <div class="about-features">
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Complete Book Summaries</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Detailed Chapter Breakdowns</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Practical Real-Life Applications</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-visual">
+                        <div class="floating-book" style="animation-delay: 0s;">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="floating-book" style="animation-delay: 0.5s;">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="floating-book" style="animation-delay: 1s;">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="footer-brand">
+                        <i class="fas fa-brain"></i>
+                        <span class="brand-text">Knowledge</span>Hub
+                    </div>
+                    <p class="footer-description">
+                        Your comprehensive library of book summaries. Read complete analyses 
+                        of psychology, finance, and self-improvement books.
+                    </p>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="#home">Home</a>
+                        <a href="#books">Books</a>
+                        <a href="#categories">Categories</a>
+                        <a href="#about">About</a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <h5>All Books</h5>
+                    <div class="footer-books">
+                        <a href="analyze-people.html">How to Analyze People</a>
+                        <a href="psychology-money.html">Psychology of Money</a>
+                        <a href="rich-dad-poor-dad.html">Rich Dad Poor Dad</a>
+                        <a href="48-laws-power.html">48 Laws of Power</a>
+                        <a href="power-discipline.html">Power of Discipline</a>
+                        <a href="zero-to-one.html">Zero to One</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 KnowledgeHub. All rights reserved. | Made with <i class="fas fa-heart text-danger" style="color: white !important;"></i> by ShayanKhan (ShaniCodes-Star)- Founder Exyton Solutions</p>
+                <p class="footer-note">
+                    This is an educational project presenting book concepts in simplified language. 
+                    Please support authors by purchasing their original books.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
